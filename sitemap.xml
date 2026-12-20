@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://theomgdev.github.io/UTI/</loc><lastmod>2026-12-20</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/UTI/"/><xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/UTI/tr/"/><priority>1.0</priority></url>
+  <url><loc>https://theomgdev.github.io/UTI/tr/</loc><lastmod>2026-12-20</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://theomgdev.github.io/UTI/"/><xhtml:link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/UTI/tr/"/><priority>0.8</priority></url>
+  <url><loc>https://theomgdev.github.io/UTI/paper/</loc><lastmod>2026-12-20</lastmod><priority>1.0</priority></url>
+  <url><loc>https://theomgdev.github.io/UTI/experiments/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://theomgdev.github.io/UTI/experiments/learning-rule-drift/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://theomgdev.github.io/UTI/experiments/loops-working-memory/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://theomgdev.github.io/UTI/experiments/binary-units-weight-budget/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://theomgdev.github.io/UTI/experiments/seven-seventy-rule/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://theomgdev.github.io/UTI/experiments/dream-and-wake/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://theomgdev.github.io/UTI/experiments/growth-and-rehearsal/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://theomgdev.github.io/UTI/experiments/safety-capture-formula/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://theomgdev.github.io/UTI/whitepaper-2025/</loc><lastmod>2026-12-20</lastmod><priority>0.4</priority></url>
+</urlset>

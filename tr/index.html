@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korelasyon Arayan Ağlar, Sınavda · Birleşik Zekâ Teorisi (UTI), ikinci baskı</title>
+<meta name="description" content="Her nöron sadece &quot;bir an önce benimle kim ateşlendi?&quot; diye sorsa ne olur? UTI ikinci baskı: 2025 iddialarının hepsi CPU'da test edildi, korundu, düzeltildi ya da atıldı. Deneyleri tarayıcında çalıştır.">
+<link rel="canonical" href="https://theomgdev.github.io/UTI/tr/">
+<link rel="alternate" hreflang="en" href="https://theomgdev.github.io/UTI/">
+<link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/UTI/tr/">
+<link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/UTI/">
+<meta name="author" content="Cahit Karahan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
+<meta property="og:title" content="Korelasyon arayan ağlar, sınavda">
+<meta property="og:description" content="Her nöron sadece &quot;bir an önce benimle kim ateşlendi?&quot; diye sorsa ne olur? UTI ikinci baskı: 2025 iddialarının hepsi CPU'da test edildi, korundu, düzeltildi ya da atıldı. Deneyleri tarayıcında çalıştır.">
+<meta property="og:url" content="https://theomgdev.github.io/UTI/tr/">
+<meta property="og:image" content="https://theomgdev.github.io/UTI/og/tr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two grids of units replaying a loop: one keeps its pattern, one collapses into a single colour.">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Korelasyon arayan ağlar, sınavda">
+<meta name="twitter:description" content="Her nöron sadece &quot;bir an önce benimle kim ateşlendi?&quot; diye sorsa ne olur? UTI ikinci baskı: 2025 iddialarının hepsi CPU'da test edildi, korundu, düzeltildi ya da atıldı. Deneyleri tarayıcında çalıştır.">
+<meta name="twitter:image" content="https://theomgdev.github.io/UTI/og/tr.png">
+
+<link rel="icon" href="/UTI/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/UTI/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/UTI/apple-touch-icon.png">
+<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/UTI/assets/css/site.css?v=20261220">
+
+<script>try{var t=localStorage.getItem('uti-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',function(e){__err.push(e.target&&e.target!==window&&(e.target.src||e.target.href)?'load failed: '+(e.target.src||e.target.href):e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__err.push('promise: '+(e.reason&&e.reason.message||e.reason))});addEventListener('load',function(){setTimeout(function(){var d=document.createElement('pre');d.id='debug-errors';d.textContent='errors: '+(__err.length?__err.join('
+'):'none');document.body.prepend(d)},5000)})}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theomgdev.github.io/UTI/tr/#website","name":"UTI: Correlation-Seeking Networks, Put to the Test","url":"https://theomgdev.github.io/UTI/","inLanguage":"tr","author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UTI","item":"https://theomgdev.github.io/UTI/tr/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/UTI/tr/"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="0" width="5" height="5" fill="currentColor"/><rect x="6.5" y="0" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="0" width="5" height="5" fill="currentColor"/><rect x="0" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="6.5" y="6.5" width="5" height="5" fill="currentColor"/><rect x="13" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="0" y="13" width="5" height="5" fill="currentColor"/><rect x="6.5" y="13" width="5" height="5" fill="currentColor"/><rect x="13" y="13" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>UTI</span><span class="sub">/ second edition</span></a>
+    <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menü"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/UTI/paper/">Makale</a>
+      <a href="/UTI/experiments/">Deneyler</a>
+      <a href="/UTI/tr/#atif">Atıf</a>
+      <a href="/UTI/" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/theomgdev/UTI" rel="noopener">GitHub</a>
+      <button class="icon-btn" data-theme-toggle aria-label="Açık veya koyu tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 0.8v2M8 13.2v2M0.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8a3.2 3.2 0 0 1 0 6.4z" fill="currentColor"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Birleşik Zekâ Teorisi · ikinci baskı</p>
+      <h1>Korelasyon arayan ağlar, sınavda</h1>
+      <p class="lede">Her nöron tek bir soru sorsa, <em>“bir an önce benimle kim ateşlendi?”</em>, ve bağlantılarını buna göre kursa ne olur? Bu fikri 2025'te iddialı ama tek bir deney bile içermeyen bir whitepaper olarak yayınladım. Bu baskıda her iddia CPU'da test edildi, kırk yıllık teoriyle karşılaştırıldı ve sonra ya korundu, ya düzeltildi, ya da atıldı.</p>
+      <p class="byline">Cahit Karahan · Bağımsız araştırma · Aralık 2026 · v2.0.0</p>
+      <div class="btn-row">
+        <a class="btn" href="/UTI/paper/" hreflang="en">Makaleyi oku (İngilizce)</a>
+        <a class="btn ghost" href="/UTI/experiments/" hreflang="en">Deneyleri çalıştır</a>
+        <a class="btn ghost" href="https://github.com/theomgdev/UTI/blob/main/README_TR.md">GitHub</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>11</b><span>iddia test edildi</span></div>
+        <div><b>7</b><span>deney, CPU'da ~3 dk</span></div>
+        <div><b>50</b><span>kaynak, tek tek kontrol edildi</span></div>
+      </div>
+    </div>
+    <div class="demo" id="hero-demo" lang="tr">
+  <div class="demo-head"><h2>Aynı döngü, iki kural</h2><span class="label">canlı · 256 birim</span></div>
+  <div class="demo-pair">
+    <figure><canvas class="units" data-net="hebb" aria-label="merkezlenmiş Hebb"></canvas><figcaption><span><span class="swatch" style="background:var(--s1)"></span>merkezlenmiş Hebb</span><b data-r="hebb-m">–</b></figcaption><div class="meter" style="color:var(--s1)"><i data-r="hebb-bar"></i></div></figure>
+    <figure><canvas class="units" data-net="kernel" aria-label="2025 kuralı (ε = 0.01)"></canvas><figcaption><span><span class="swatch" style="background:var(--s2)"></span>2025 kuralı (ε = 0.01)</span><b data-r="kernel-m">–</b></figcaption><div class="meter" style="color:var(--s2)"><i data-r="kernel-bar"></i></div></figure>
+  </div>
+  <p class="label" data-r="step" style="margin:.7rem 0 0"></p>
+  <p data-r="verdict" style="margin:.3rem 0 0;min-height:3em;font-size:.95rem" aria-live="polite"></p>
+  <div class="controls">
+    <label class="ctl" style="flex:1"><span>Döngü uzunluğu P <output for="hero-p"></output></span><input type="range" id="hero-p" min="1" max="40" step="1" value="12"></label>
+    <div class="btn-row"><button class="btn small" data-play type="button" aria-pressed="true">Duraklat</button><button class="btn ghost small" data-step type="button">Bir adım</button><button class="btn ghost small" data-new type="button">Yeni döngü</button></div>
+  </div>
+  <p class="note">İki ağ aynı P rastgele örüntüden oluşan döngüyü saklıyor ve %10'u bozulmuş aynı ipucundan başlıyor. Her kare bir birim. P'yi 6'nın üstüne çıkar ve sağdakini izle.</p>
+</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="label">Fikir</span><div><h2>Nöronlardan bir karınca yuvası</h2><p>Hiçbir karıncanın yuvanın planı yok, ama yuva yine de inşa ediliyor. UTI beynin de böyle çalışabileceğini söylüyor.</p></div></div>
+    <div class="two">
+      <div>
+        <p>Her nöron bir adım önce kimin aktif olduğuna bakıyor ve gelen bağlantılarını ayarlıyor. Birlikte ateşlenmeye devam eden gruplar birbirine bağlanıyor, sürekli anlaşamayanlar birbirine karşı bağlanıyor. Öğretmen yok, geri yayılım yok, eğitimle kullanım arasında çizgi yok. Bellek dediğimiz şey, bunun ürettiği bağlantıların ta kendisi.</p>
+        <p>Bunu test etmek için kelimelerin denkleme dönmesi gerek. 2025 makalesinin her bileşenini koruyan en küçük model <i>N</i> tane açık/kapalı birimden oluşuyor ve hepsi birlikte güncelleniyor:</p>
+        <p class="eq mono" style="font-size:1rem">x<sub>j</sub>(t+1) = sign( Σ<sub>i</sub> W<sub>ji</sub> x<sub>i</sub>(t) )</p>
+      </div>
+      <div>
+        <p>İlk baskıyı bir oturuşta, gece, rakamları henüz çalıştırmamış birinin özgüveniyle yazmıştım. Bir yıl sonra okuyunca içinde iki makale gördüm: bir vizyon, bir de o vizyon hakkında güçlü teknik iddialar listesi.</p>
+        <p>Vizyon eski ve iyi bir yerde duruyor: Hebb, Hopfield ve bugün hâlâ süren koca araştırma programları. Teknik iddialar ise benimdi, iddialar da test edilir. O yüzden kendi makaleme bir yabancınınkine davranır gibi davrandım. Haklı olduğu yerde bunu söylüyorum. Yanlış olduğu yerde daha yüksek sesle söylüyorum, çünkü bir okurun üstüne inşa edip zarar görebileceği kısımlar onlar.</p>
+        <p><a href="/UTI/whitepaper-2025/" hreflang="en">2025 orijinal whitepaper</a>, olduğu gibi duruyor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="label">Sonuçlar</span><div><h2>Ne tuttu, ne çöktü</h2><p>Makaledeki Tablo 1. Her satır, deneyi tarayıcında çalıştırabileceğin, makalenin sayılarıyla seninkilerin yan yana durduğu bir sayfaya gidiyor (sayfalar İngilizce).</p></div></div>
+    <div class="table-scroll">
+    <table class="ledger">
+      <thead><tr><th>#</th><th>2025 iddiası</th><th>Sonuç</th><th>Kilit sayı</th><th></th></tr></thead>
+      <tbody>
+      <tr class="row-link"><td class="n">1</td><td class="claim">Ters fark kuralı, korelasyonlu nöronları eşzamanlar ve örüntüleri saklar</td><td class="verdict"><span class="stamp fixed">Bozuk, düzeltildi</span></td><td class="key">Kapasite N^1.03 yerine N^0.53 gibi büyüyor. Aslında Hebb artı gizli bir kayma.</td><td class="go"><a href="/UTI/experiments/learning-rule-drift/" hreflang="en">E1 · çalıştır →</a></td></tr>
+      <tr class="row-link"><td class="n">2</td><td class="claim">Birlikte ateşlenen nöron döngüleri kısa süreli bellek olur</td><td class="verdict"><span class="stamp holds">Tuttu</span></td><td class="key">Döngüler 0.26 ile 0.28 yüküne kadar dayanıyor. Teori 0.269 diyor.</td><td class="go"><a href="/UTI/experiments/loops-working-memory/" hreflang="en">E2 · çalıştır →</a></td></tr>
+      <tr class="row-link"><td class="n">3</td><td class="claim">Ağ "bir sonuca varana kadar düşünür"</td><td class="verdict"><span class="stamp holds">Tuttu</span></td><td class="key">İpucu belirsizleştikçe oturma süresi 1 adımdan 20+ adıma çıkıyor.</td><td class="go"><a href="/UTI/experiments/loops-working-memory/" hreflang="en">E2 · çalıştır →</a></td></tr>
+      <tr class="row-link"><td class="n">4</td><td class="claim">İkili çıktılar öğrenmeyi kararlı tutar</td><td class="verdict"><span class="stamp half">Yarı doğru</span></td><td class="key">İkili birim + ağırlık bütçesi: 0.97 hatırlama. Sürekli birim: 0.29. Bütçesiz: ≤ 0.25.</td><td class="go"><a href="/UTI/experiments/binary-units-weight-budget/" hreflang="en">E5 · çalıştır →</a></td></tr>
+      <tr class="row-link"><td class="n">5</td><td class="claim">Öğrenmenin ilk %7'si davranışın %70'ini belirler</td><td class="verdict"><span class="stamp dial">Yasa değil, ayar düğmesi</span></td><td class="key">Erken payı %0 ile %100 arasında. 1/t öğrenmede tam olarak H(0.07T)/H(T).</td><td class="go"><a href="/UTI/experiments/seven-seventy-rule/" hreflang="en">E3 · çalıştır →</a></td></tr>
+      <tr class="row-link"><td class="n">6</td><td class="claim">Rüya-durumu eğitimi girdi-çıktı eşlemeleri kurar</td><td class="verdict"><span class="stamp half">Algoritmanın yarısı</span></td><td class="key">Korelasyonlu veride sadece rüya %85, rüya eksi uyanıklık %100.</td><td class="go"><a href="/UTI/experiments/dream-and-wake/" hreflang="en">E4 · çalıştır →</a></td></tr>
+      <tr class="row-link"><td class="n">7</td><td class="claim">Yeni nöronlar kayıpsız eklenebilir</td><td class="verdict"><span class="stamp fixed">Bozuk, düzeltildi</span></td><td class="key">Saf büyümede eski anıların hatırlanması 0.41, tekrar (rehearsal) ile 0.91.</td><td class="go"><a href="/UTI/experiments/growth-and-rehearsal/" hreflang="en">E6 · çalıştır →</a></td></tr>
+      <tr class="row-link"><td class="n">8</td><td class="claim">Kullanım sırasında yüksek öğrenme hızı zararlı örüntüleri çabuk kapar</td><td class="verdict"><span class="stamp confirmed">Doğrulandı, formülüyle</span></td><td class="key">Ele geçirme yaklaşık 2.9 (S/η)√(K/N) tekrarda oluyor.</td><td class="go"><a href="/UTI/experiments/safety-capture-formula/" hreflang="en">E7 · çalıştır →</a></td></tr>
+      <tr class="row-link"><td class="n">9</td><td class="claim">Dondurulmuş "güvenlik korelasyonları" aşılamaz</td><td class="verdict"><span class="stamp time">Sadece zaman kazandırıyor</span></td><td class="key">Güvenlik 1.000 tekrarda sağlam, 3.000'de bozuk.</td><td class="go"><a href="/UTI/experiments/safety-capture-formula/" hreflang="en">E7 · çalıştır →</a></td></tr>
+      <tr class="row-link"><td class="n">10</td><td class="claim">Sınırlı plastisite bir güvenlik tamponu olur</td><td class="verdict"><span class="stamp confirmed">Doğrulandı</span></td><td class="key">Bu düzende η/γ ≲ 4 iken ele geçirme imkânsız.</td><td class="go"><a href="/UTI/experiments/safety-capture-formula/" hreflang="en">E7 · çalıştır →</a></td></tr>
+      <tr><td class="n">11</td><td class="claim">Ortaya çıkan akıl yürütme, yaratıcılık, bilinç, sınırsız ölçeklenme, AGI</td><td class="verdict"><span class="stamp withdrawn">İddia olarak geri çekildi</span></td><td class="key">Birkaç yüz birimle test edilemez. Vizyon olarak duruyor.</td><td class="go"><a href="/UTI/paper/#6-what-i-could-not-test-and-what-needs-a-gpu" hreflang="en">§6</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="label">Yeni teori</span><div><h2>Ayakta kalan altı ilke</h2><p>Her biri orijinaldeki bir fikri tutuyor ve onu veriden sağ çıktığı haliyle söylüyor. Ortak noktaları: her biri karınca yuvasına küçük bir düzenleme ekliyor. Meğer karıncaların da ne kadar, ne zaman ve kimden sorusuna kuralı lazımmış.</p></div></div>
+    <ol class="principles">
+      <li><span class="num">01</span><h3>Merkezlenmiş korelasyon.</h3><p>Bir adım önce hemfikir olduğun nöronlarla bağı güçlendir, karşı çıkanlarla zayıflat, eşit miktarda. Her benzerlik çekirdeğinin ortalaması çıkarılmalı.</p><a href="/UTI/experiments/learning-rule-drift/" hreflang="en">Kanıt: E1 →</a></li>
+      <li><span class="num">02</span><h3>Bütçeli plastisite.</h3><p>Her nöronun toplam gelen bağ gücü belli aralıkta kalır. Bütçeli ikili birimler keskin ve kalıcı anılar yapar; bütçe yoksa her birim türü sağırlaşır.</p><a href="/UTI/experiments/binary-units-weight-budget/" hreflang="en">Kanıt: E5 →</a></li>
+      <li><span class="num">03</span><h3>Rüya ve uyanıklık.</h3><p>Dünyanın gösterdiği ile ağın kendi başına yapacağı arasındaki farktan öğren. Tek başına rüya ortalamayı öğrenir.</p><a href="/UTI/experiments/dream-and-wake/" hreflang="en">Kanıt: E4 →</a></li>
+      <li><span class="num">04</span><h3>Karakter bir takvimdir.</h3><p>İlk deneyimlerin geri kalanını ne kadar şekillendireceğini öğrenme hızı takvimi ve ağın kendi durumlarından ne kadar öğrendiği belirler.</p><a href="/UTI/experiments/seven-seventy-rule/" hreflang="en">Kanıt: E3 →</a></li>
+      <li><span class="num">05</span><h3>Sessizce büyü, sonra tekrar et.</h3><p>Yeni birimler sıfıra yakın ağırlıklarla başlar; yeni şeyler öğrenmeden önce eski anılar tekrar oynatılır.</p><a href="/UTI/experiments/growth-and-rehearsal/" hreflang="en">Kanıt: E6 →</a></li>
+      <li><span class="num">06</span><h3>Dünyanın yazabileceğini sınırla.</h3><p>Kullanımdaki bir ağın plastisitesi temeline demirli kalır. Bir kısmını dondurmak yetmez; plastik kalan kısım eninde sonunda onu ezer.</p><a href="/UTI/experiments/safety-capture-formula/" hreflang="en">Kanıt: E7 →</a></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="label">Tekrar üret</span><div><h2>Kendin çalıştır</h2><p>Her şey NumPy ile CPU'da, yaklaşık üç dakikada çalışıyor. Her betik tohumunu sabitliyor, makaledeki her sayı bir betiğe ve bir JSON dosyasına bağlı.</p></div></div>
+    <div class="two">
+      <div class="copy-wrap"><pre id="cmd-run"><code>git clone https://github.com/theomgdev/UTI.git
+cd UTI
+pip install -r requirements.txt
+./run_all.sh            # results/ ve figures/ yeniden üretilir
+python -m pytest -q     # cebiri ve temel davranışı kontrol eder</code></pre><button class="copy" type="button" data-copy="#cmd-run">Kopyala</button></div>
+      <div>
+        <p>Python yok mu elinin altında? Her deney bu tarayıcıda da çalışıyor. Model satır satır JavaScript'e taşındı, bir Web Worker içinde çalışıyor ve makalenin sayıları seninkilerin yanına çiziliyor.</p>
+        <p class="btn-row"><a class="btn ghost small" href="/UTI/experiments/" hreflang="en">Tarayıcı laboratuvarları</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="atif">
+  <div class="wrap">
+    <div class="section-head"><span class="label">Atıf</span><div><h2>Bu çalışmaya atıf</h2><p>İşine yaradıysa atıf yaparsan sevinirim. Depoda bir <a href="https://github.com/theomgdev/UTI/blob/main/CITATION.cff">CITATION.cff</a> da var, GitHub bunun için “Cite this repository” butonu gösteriyor.</p></div></div>
+    <div class="copy-wrap"><pre id="bibtex"><code>@misc{karahan2026uti,
+  author       = {Karahan, Cahit},
+  title        = {Correlation-Seeking Networks, Put to the Test:
+                  A Second Look at the Unified Theory of Intelligence},
+  year         = {2026},
+  month        = dec,
+  version      = {2.0.0},
+  howpublished = {\url{https://theomgdev.github.io/UTI/paper/}},
+  note         = {Second edition. Code and data: \url{https://github.com/theomgdev/UTI}}
+}</code></pre><button class="copy" type="button" data-copy="#bibtex">BibTeX kopyala</button></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p>Korelasyon Arayan Ağlar, Sınavda. Birleşik Zekâ Teorisi (UTI) ikinci baskı.</p>
+      <p>Yazan <a href="https://theomgdev.github.io/">Cahit Karahan</a>. Kod ve metin MIT lisanslı.</p>
+    </div>
+    <div>
+      <h2>Oku</h2>
+      <ul>
+        <li><a href="/UTI/paper/">Makale (İngilizce)</a></li>
+        <li><a href="/UTI/experiments/">Deneyler</a></li>
+        <li><a href="/UTI/whitepaper-2025/">2025 whitepaper</a></li>
+        <li><a href="/UTI/">English</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Kod</h2>
+      <ul>
+        <li><a href="https://github.com/theomgdev/UTI">GitHub deposu</a></li>
+        <li><a href="https://github.com/theomgdev/UTI/discussions">Tartışmalar</a></li>
+        <li><a href="https://github.com/theomgdev/UTI/issues">Issues</a></li>
+        <li><a href="/UTI/cite.bib">BibTeX</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="/UTI/assets/js/site.js?v=20261220" defer></script>
+<script type="module" src="/UTI/assets/js/labs/hero.js?v=20261220"></script>
+</body>
+</html>

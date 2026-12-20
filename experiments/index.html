@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiments you can run in your browser · UTI</title>
+<meta name="description" content="Seven experiments on correlation-seeking networks, ported from Python to your browser: learning-rule drift, loop memory, weight budgets, the 7-70 rule, dream and wake, growth, and safety.">
+<link rel="canonical" href="https://theomgdev.github.io/UTI/experiments/">
+
+<meta name="author" content="Cahit Karahan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
+<meta property="og:title" content="Experiments you can run in your browser · UTI">
+<meta property="og:description" content="Seven experiments on correlation-seeking networks, ported from Python to your browser: learning-rule drift, loop memory, weight budgets, the 7-70 rule, dream and wake, growth, and safety.">
+<meta property="og:url" content="https://theomgdev.github.io/UTI/experiments/">
+<meta property="og:image" content="https://theomgdev.github.io/UTI/og/experiments.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two grids of units replaying a loop: one keeps its pattern, one collapses into a single colour.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Experiments you can run in your browser · UTI">
+<meta name="twitter:description" content="Seven experiments on correlation-seeking networks, ported from Python to your browser: learning-rule drift, loop memory, weight budgets, the 7-70 rule, dream and wake, growth, and safety.">
+<meta name="twitter:image" content="https://theomgdev.github.io/UTI/og/experiments.png">
+
+<link rel="icon" href="/UTI/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/UTI/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/UTI/apple-touch-icon.png">
+<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/UTI/assets/css/site.css?v=20261220">
+
+<script>try{var t=localStorage.getItem('uti-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',function(e){__err.push(e.target&&e.target!==window&&(e.target.src||e.target.href)?'load failed: '+(e.target.src||e.target.href):e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__err.push('promise: '+(e.reason&&e.reason.message||e.reason))});addEventListener('load',function(){setTimeout(function(){var d=document.createElement('pre');d.id='debug-errors';d.textContent='errors: '+(__err.length?__err.join('
+'):'none');document.body.prepend(d)},5000)})}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"UTI experiments","url":"https://theomgdev.github.io/UTI/experiments/","hasPart":[{"@type":"WebPage","name":"The 2025 learning rule hides a drift","url":"https://theomgdev.github.io/UTI/experiments/learning-rule-drift/"},{"@type":"WebPage","name":"Loops are working memory, and their size is known","url":"https://theomgdev.github.io/UTI/experiments/loops-working-memory/"},{"@type":"WebPage","name":"Binary units help, but only with a budget","url":"https://theomgdev.github.io/UTI/experiments/binary-units-weight-budget/"},{"@type":"WebPage","name":"The 7-70 rule is a schedule, not a law","url":"https://theomgdev.github.io/UTI/experiments/seven-seventy-rule/"},{"@type":"WebPage","name":"Dreams need a waking half","url":"https://theomgdev.github.io/UTI/experiments/dream-and-wake/"},{"@type":"WebPage","name":"Growth needs rehearsal","url":"https://theomgdev.github.io/UTI/experiments/growth-and-rehearsal/"},{"@type":"WebPage","name":"Safety: a formula for how fast it goes wrong","url":"https://theomgdev.github.io/UTI/experiments/safety-capture-formula/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UTI","item":"https://theomgdev.github.io/UTI/"},{"@type":"ListItem","position":2,"name":"Experiments","item":"https://theomgdev.github.io/UTI/experiments/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/UTI/"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="0" width="5" height="5" fill="currentColor"/><rect x="6.5" y="0" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="0" width="5" height="5" fill="currentColor"/><rect x="0" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="6.5" y="6.5" width="5" height="5" fill="currentColor"/><rect x="13" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="0" y="13" width="5" height="5" fill="currentColor"/><rect x="6.5" y="13" width="5" height="5" fill="currentColor"/><rect x="13" y="13" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>UTI</span><span class="sub">/ second edition</span></a>
+    <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/UTI/paper/">Paper</a>
+      <a href="/UTI/experiments/" aria-current="page">Experiments</a>
+      <a href="/UTI/#cite">Cite</a>
+      <a href="/UTI/tr/" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="https://github.com/theomgdev/UTI" rel="noopener">GitHub</a>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 0.8v2M8 13.2v2M0.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8a3.2 3.2 0 0 1 0 6.4z" fill="currentColor"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap lab-hero">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/UTI/">UTI</a> / Experiments</nav>
+  <p class="kicker">Browser labs</p>
+  <h1>Seven experiments you can run here</h1>
+  <p class="tldr">Each claim of the 2025 paper became a question a CPU can answer. Each page below runs that experiment in your browser, ported line by line from the Python scripts, and draws the paper’s numbers next to yours. Change the knobs; break things; see where the theory holds.</p>
+</div>
+<div class="wrap">
+  <ul class="exp-list">
+    <li><a href="/UTI/experiments/learning-rule-drift/"><span class="id">E1</span><div><h3>The 2025 learning rule hides a drift</h3><p>The 2025 UTI learning rule equals Hebbian learning plus a hidden constant drift. Watch it collapse into consensus and measure its √N capacity in your browser.</p></div><div class="stampcell"><span class="stamp fixed">Broken, then fixed</span></div><div class="key">capacity grows like N^0.53 instead of N^1.03</div></a></li>
+    <li><a href="/UTI/experiments/loops-working-memory/"><span class="id">E2</span><div><h3>Loops are working memory, and their size is known</h3><p>With the drift removed, UTI loops replay sequences up to a load of 0.27 N, the known theoretical limit. Watch a network "think" until it settles, right in your browser.</p></div><div class="stampcell"><span class="stamp holds">Holds</span></div><div class="key">loops survive up to load 0.26 to 0.28; theory says 0.269</div></a></li>
+    <li><a href="/UTI/experiments/binary-units-weight-budget/"><span class="id">E5</span><div><h3>Binary units help, but only with a budget</h3><p>A network that learns at every step from a stream of inputs: binary units with a weight budget remember, graded units blur, and without a budget every network goes deaf. Run it.</p></div><div class="stampcell"><span class="stamp half">Half right</span></div><div class="key">recall 0.97 binary + budget, 0.29 graded + budget, ≤ 0.25 without a budget</div></a></li>
+    <li><a href="/UTI/experiments/seven-seventy-rule/"><span class="id">E3</span><div><h3>The 7-70 rule is a schedule, not a law</h3><p>Does the first 7% of learning set 70% of behaviour? It depends on the learning-rate schedule. Explore the exact formula H(fT)/H(T) and the lock-in of self-taught networks.</p></div><div class="stampcell"><span class="stamp dial">A dial, not a law</span></div><div class="key">early share from 0% to 100%; exactly H(0.07T)/H(T) under 1/t learning</div></a></li>
+    <li><a href="/UTI/experiments/dream-and-wake/"><span class="id">E4</span><div><h3>Dreams need a waking half</h3><p>UTI dream-state training learns the average of correlated data. Add a wake phase and it becomes the perceptron rule and learns the items. Train both in your browser.</p></div><div class="stampcell"><span class="stamp half">Half an algorithm</span></div><div class="key">correlated data: 85% dream only, 100% dream minus wake</div></a></li>
+    <li><a href="/UTI/experiments/growth-and-rehearsal/"><span class="id">E6</span><div><h3>Growth needs rehearsal</h3><p>Adding neurons to a Hebbian network is not zero-loss: naive growth keeps 41% of old memories. Rehearse first and it keeps 91%. Grow a network in your browser and see.</p></div><div class="stampcell"><span class="stamp fixed">Broken, then fixed</span></div><div class="key">old recall 0.41 after naive growth, 0.91 with rehearsal</div></a></li>
+    <li><a href="/UTI/experiments/safety-capture-formula/"><span class="id">E7</span><div><h3>Safety: a formula for how fast it goes wrong</h3><p>A network that learns while serving can be captured by one persistent user after about 2.9 (S/η)√(K/N) exposures. Freezing only buys time; bounded plasticity holds. Play the adversary.</p></div><div class="stampcell"><span class="stamp confirmed">Confirmed, with a formula</span></div><div class="key">capture after ≈ 2.9 (S/η)√(K/N) exposures</div></a></li>
+  </ul>
+  <p class="honest" style="margin-top:2rem">The numbering follows the scripts in the repository (E1 to E7); the order follows the paper (§4.1 to §4.7). Everything runs locally; nothing is sent anywhere.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p>Correlation-Seeking Networks, Put to the Test. The Unified Theory of Intelligence (UTI), second edition.</p>
+      <p>By <a href="https://theomgdev.github.io/">Cahit Karahan</a>. Code and text under the MIT license.</p>
+    </div>
+    <div>
+      <h2>Read</h2>
+      <ul>
+        <li><a href="/UTI/paper/">The paper</a></li>
+        <li><a href="/UTI/experiments/">Experiments</a></li>
+        <li><a href="/UTI/whitepaper-2025/">The 2025 whitepaper</a></li>
+        <li><a href="/UTI/tr/">Türkçe</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Code</h2>
+      <ul>
+        <li><a href="https://github.com/theomgdev/UTI">GitHub repository</a></li>
+        <li><a href="https://github.com/theomgdev/UTI/discussions">Discussions</a></li>
+        <li><a href="https://github.com/theomgdev/UTI/issues">Issues</a></li>
+        <li><a href="/UTI/cite.bib">BibTeX</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="/UTI/assets/js/site.js?v=20261220" defer></script>
+
+</body>
+</html>

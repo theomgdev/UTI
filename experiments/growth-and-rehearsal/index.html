@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E6: Growth needs rehearsal · UTI experiments</title>
+<meta name="description" content="Adding neurons to a Hebbian network is not zero-loss: naive growth keeps 41% of old memories. Rehearse first and it keeps 91%. Grow a network in your browser and see.">
+<link rel="canonical" href="https://theomgdev.github.io/UTI/experiments/growth-and-rehearsal/">
+
+<meta name="author" content="Cahit Karahan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
+<meta property="og:title" content="Growth needs rehearsal (UTI E6)">
+<meta property="og:description" content="Adding neurons to a Hebbian network is not zero-loss: naive growth keeps 41% of old memories. Rehearse first and it keeps 91%. Grow a network in your browser and see.">
+<meta property="og:url" content="https://theomgdev.github.io/UTI/experiments/growth-and-rehearsal/">
+<meta property="og:image" content="https://theomgdev.github.io/UTI/og/e6.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two grids of units replaying a loop: one keeps its pattern, one collapses into a single colour.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Growth needs rehearsal (UTI E6)">
+<meta name="twitter:description" content="Adding neurons to a Hebbian network is not zero-loss: naive growth keeps 41% of old memories. Rehearse first and it keeps 91%. Grow a network in your browser and see.">
+<meta name="twitter:image" content="https://theomgdev.github.io/UTI/og/e6.png">
+
+<link rel="icon" href="/UTI/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/UTI/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/UTI/apple-touch-icon.png">
+<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/UTI/assets/css/site.css?v=20261220">
+
+<script>try{var t=localStorage.getItem('uti-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',function(e){__err.push(e.target&&e.target!==window&&(e.target.src||e.target.href)?'load failed: '+(e.target.src||e.target.href):e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__err.push('promise: '+(e.reason&&e.reason.message||e.reason))});addEventListener('load',function(){setTimeout(function(){var d=document.createElement('pre');d.id='debug-errors';d.textContent='errors: '+(__err.length?__err.join('
+'):'none');document.body.prepend(d)},5000)})}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://theomgdev.github.io/UTI/experiments/growth-and-rehearsal/","name":"E6: Growth needs rehearsal","description":"Adding neurons to a Hebbian network is not zero-loss: naive growth keeps 41% of old memories. Rehearse first and it keeps 91%. Grow a network in your browser and see.","isPartOf":{"@id":"https://theomgdev.github.io/UTI/#website"},"about":{"@id":"https://theomgdev.github.io/UTI/paper/#article"},"author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"inLanguage":"en"},{"@type":"Dataset","name":"UTI experiment E6 results: Growth needs rehearsal","description":"A network of 200 units holds 20 memories and must learn 20 more. Add 200 new units and learn on all 400, and the old memories fall to 0.41, worse than not growing at all. Random initial weights make it worse. Replay the old memories first, so they get a footprint on the newcomers, and old recall is 0.91. Raw results of experiments/e6_growth.py, reported in §4.6 of the paper.","url":"https://theomgdev.github.io/UTI/experiments/growth-and-rehearsal/","creator":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":["Hebbian learning","recurrent neural networks","associative memory","sequence memory","continual learning","synaptic scaling"],"isBasedOn":"https://github.com/theomgdev/UTI/blob/main/experiments/e6_growth.py","citation":"https://theomgdev.github.io/UTI/paper/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/theomgdev/UTI/main/results/e6_growth.json"}],"datePublished":"2026-12-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UTI","item":"https://theomgdev.github.io/UTI/"},{"@type":"ListItem","position":2,"name":"Experiments","item":"https://theomgdev.github.io/UTI/experiments/"},{"@type":"ListItem","position":3,"name":"E6","item":"https://theomgdev.github.io/UTI/experiments/growth-and-rehearsal/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/UTI/"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="0" width="5" height="5" fill="currentColor"/><rect x="6.5" y="0" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="0" width="5" height="5" fill="currentColor"/><rect x="0" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="6.5" y="6.5" width="5" height="5" fill="currentColor"/><rect x="13" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="0" y="13" width="5" height="5" fill="currentColor"/><rect x="6.5" y="13" width="5" height="5" fill="currentColor"/><rect x="13" y="13" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>UTI</span><span class="sub">/ second edition</span></a>
+    <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/UTI/paper/">Paper</a>
+      <a href="/UTI/experiments/" aria-current="page">Experiments</a>
+      <a href="/UTI/#cite">Cite</a>
+      <a href="/UTI/tr/" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="https://github.com/theomgdev/UTI" rel="noopener">GitHub</a>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 0.8v2M8 13.2v2M0.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8a3.2 3.2 0 0 1 0 6.4z" fill="currentColor"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap lab-hero">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/UTI/">UTI</a> / <a href="/UTI/experiments/">Experiments</a> / E6</nav>
+  <p class="kicker">Experiment E6 · paper §4.6</p>
+  <h1>Growth needs rehearsal</h1>
+  <div class="claim">
+    <blockquote><p style="margin:0">“New neurons and connections initialize with random values ... Existing neurons automatically begin incorporating new neurons ... The network retains all previously learned patterns.”</p><cite>UTI 2025, §6.3</cite></blockquote>
+    <div class="verdict"><span class="stamp fixed">Broken, then fixed</span><span class="key">old recall 0.41 after naive growth, 0.91 with rehearsal</span></div>
+  </div>
+  <p class="tldr">A network of 200 units holds 20 memories and must learn 20 more. Add 200 new units and learn on all 400, and the old memories fall to 0.41, worse than not growing at all. Random initial weights make it worse. Replay the old memories first, so they get a footprint on the newcomers, and old recall is 0.91.</p>
+</div>
+<div class="wrap">
+
+<section class="lab" aria-labelledby="e6a">
+  <header><h3 id="e6a">Grow a network</h3></header>
+  <p class="intro">200 units hold 20 memories at load 0.10. Then 20 new memories arrive. Either learn them in place, or add 200 units first. Old memories are cued on the old units only; the newcomers start from random states.</p>
+  <div class="controls">
+    <div class="ctl"><span>Plan</span><div class="seg" data-name="e6-mode" role="group" aria-label="Plan"><button type="button" data-v="grow" aria-pressed="true">add 200 units</button><button type="button" data-v="no_growth" aria-pressed="false">no growth</button></div></div>
+    <div id="e6-sigma-wrap"><label class="ctl"><span>Random weights on newcomers <output for="e6-sigma"></output></span><input type="range" id="e6-sigma" min="0" max="4" step="0.5" value="0"></label></div>
+    <div class="ctl"><span>Rehearse old memories first</span><div class="seg" data-name="e6-reh" role="group" aria-label="Rehearse old memories first"><button type="button" data-v="off" aria-pressed="true">no</button><button type="button" data-v="on" aria-pressed="false">yes</button></div></div>
+    <div><div class="btn-row"><button class="btn" id="e6-run" type="button">Grow and learn</button></div><div class="progress"><i id="e6-run-bar"></i></div><p class="status" id="e6-run-status"></p></div>
+  </div>
+  <div class="out">
+    <div id="e6-chart"></div>
+    <div>
+      <div class="readouts"><div class="readout"><span>old memories</span><b id="e6-old">–</b></div><div class="readout"><span>new memories</span><b id="e6-new">–</b></div></div>
+      <p id="e6-msg" style="margin-top:1rem"></p>
+      <p class="muted" style="font-size:.9rem">Recall overlap from a 10% corrupted cue, averaged over 4 networks. Your last five plans stay on the chart; black ticks are the paper (8 networks).</p>
+    </div>
+  </div>
+</section>
+<section class="lab" aria-labelledby="e6b">
+  <header><h3 id="e6b">The paper’s sweep</h3></header>
+  <div id="e6-chart-paper"></div>
+  <p class="honest">Rehearsal here means: replay each old memory on the old units while the newcomers do whatever they happen to do, and learn that joint state. It is the complementary learning systems idea of replay, and UTI’s continuous learning is exactly the machinery it needs.</p>
+</section>
+<section aria-labelledby="paperfig">
+  <div class="two">
+    <figure class="paper-fig"><a href="/UTI/assets/img/figures/e6_growth.png"><img src="/UTI/assets/img/figures/e6_growth.png" alt="Figure 6 of the paper. Recall of the old memories (blue) and the new ones (green) after growth, versus the size of the random weights given to new units. Red dashed: old memories without growth. Star: growth followed by self-rehearsal of the old memories." loading="lazy" width="1300" height="480"></a><figcaption>Figure 6 of the paper. Recall of the old memories (blue) and the new ones (green) after growth, versus the size of the random weights given to new units. Red dashed: old memories without growth. Star: growth followed by self-rehearsal of the old memories.</figcaption></figure>
+    <div>
+      <h2 id="paperfig" style="font-size:1.3rem;margin-bottom:.8rem">Reproduce it in Python</h2>
+      <p>The numbers on this page come from <a href="https://github.com/theomgdev/UTI/blob/main/experiments/e6_growth.py"><code>experiments/e6_growth.py</code></a>. It fixes its seeds, so a rerun gives the same numbers on the same NumPy version.</p>
+      <div class="copy-wrap"><pre id="cmd-E6"><code>git clone https://github.com/theomgdev/UTI.git
+cd UTI && pip install -r requirements.txt
+cd experiments && python e6_growth.py</code></pre><button class="copy" type="button" data-copy="#cmd-E6">Copy</button></div>
+      <p class="btn-row"><a class="btn ghost small" href="/UTI/paper/#4-6-growth-needs-rehearsal-e6">Read §4.6 in the paper</a><a class="btn ghost small" href="https://github.com/theomgdev/UTI/blob/main/results/e6_growth.json">Raw results (JSON)</a></p>
+    </div>
+  </div>
+  <nav class="pager" aria-label="More experiments">
+    <a href="/UTI/experiments/dream-and-wake/" rel="prev"><span>← previous</span>E4 · Dreams need a waking half</a>
+    <a href="/UTI/experiments/safety-capture-formula/" rel="next" style="text-align:right"><span>next →</span>E7 · A formula for capture</a>
+  </nav>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p>Correlation-Seeking Networks, Put to the Test. The Unified Theory of Intelligence (UTI), second edition.</p>
+      <p>By <a href="https://theomgdev.github.io/">Cahit Karahan</a>. Code and text under the MIT license.</p>
+    </div>
+    <div>
+      <h2>Read</h2>
+      <ul>
+        <li><a href="/UTI/paper/">The paper</a></li>
+        <li><a href="/UTI/experiments/">Experiments</a></li>
+        <li><a href="/UTI/whitepaper-2025/">The 2025 whitepaper</a></li>
+        <li><a href="/UTI/tr/">Türkçe</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Code</h2>
+      <ul>
+        <li><a href="https://github.com/theomgdev/UTI">GitHub repository</a></li>
+        <li><a href="https://github.com/theomgdev/UTI/discussions">Discussions</a></li>
+        <li><a href="https://github.com/theomgdev/UTI/issues">Issues</a></li>
+        <li><a href="/UTI/cite.bib">BibTeX</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="/UTI/assets/js/site.js?v=20261220" defer></script>
+<script type="module" src="/UTI/assets/js/labs/e6.js?v=20261220"></script>
+</body>
+</html>

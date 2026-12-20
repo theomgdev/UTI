@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E1: The 2025 learning rule hides a drift · UTI experiments</title>
+<meta name="description" content="The 2025 UTI learning rule equals Hebbian learning plus a hidden constant drift. Watch it collapse into consensus and measure its √N capacity in your browser.">
+<link rel="canonical" href="https://theomgdev.github.io/UTI/experiments/learning-rule-drift/">
+
+<meta name="author" content="Cahit Karahan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
+<meta property="og:title" content="The 2025 learning rule hides a drift (UTI E1)">
+<meta property="og:description" content="The 2025 UTI learning rule equals Hebbian learning plus a hidden constant drift. Watch it collapse into consensus and measure its √N capacity in your browser.">
+<meta property="og:url" content="https://theomgdev.github.io/UTI/experiments/learning-rule-drift/">
+<meta property="og:image" content="https://theomgdev.github.io/UTI/og/e1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two grids of units replaying a loop: one keeps its pattern, one collapses into a single colour.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The 2025 learning rule hides a drift (UTI E1)">
+<meta name="twitter:description" content="The 2025 UTI learning rule equals Hebbian learning plus a hidden constant drift. Watch it collapse into consensus and measure its √N capacity in your browser.">
+<meta name="twitter:image" content="https://theomgdev.github.io/UTI/og/e1.png">
+
+<link rel="icon" href="/UTI/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/UTI/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/UTI/apple-touch-icon.png">
+<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/UTI/assets/css/site.css?v=20261220">
+
+<script>try{var t=localStorage.getItem('uti-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',function(e){__err.push(e.target&&e.target!==window&&(e.target.src||e.target.href)?'load failed: '+(e.target.src||e.target.href):e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__err.push('promise: '+(e.reason&&e.reason.message||e.reason))});addEventListener('load',function(){setTimeout(function(){var d=document.createElement('pre');d.id='debug-errors';d.textContent='errors: '+(__err.length?__err.join('
+'):'none');document.body.prepend(d)},5000)})}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://theomgdev.github.io/UTI/experiments/learning-rule-drift/","name":"E1: The 2025 learning rule hides a drift","description":"The 2025 UTI learning rule equals Hebbian learning plus a hidden constant drift. Watch it collapse into consensus and measure its √N capacity in your browser.","isPartOf":{"@id":"https://theomgdev.github.io/UTI/#website"},"about":{"@id":"https://theomgdev.github.io/UTI/paper/#article"},"author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"inLanguage":"en"},{"@type":"Dataset","name":"UTI experiment E1 results: The rule hides a drift","description":"With on/off units, the inverse-difference rule only ever does two things: add η/ε when two units agree and subtract η/2 when they disagree. That is ordinary Hebbian learning plus a constant added to every weight on every step. The constant caps memory at about √N patterns and makes every failure look the same: all units end up agreeing. Raw results of experiments/e1_kernel_drift.py, reported in §4.1 of the paper.","url":"https://theomgdev.github.io/UTI/experiments/learning-rule-drift/","creator":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":["Hebbian learning","recurrent neural networks","associative memory","sequence memory","continual learning","synaptic scaling"],"isBasedOn":"https://github.com/theomgdev/UTI/blob/main/experiments/e1_kernel_drift.py","citation":"https://theomgdev.github.io/UTI/paper/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/theomgdev/UTI/main/results/e1_kernel_drift.json"}],"datePublished":"2026-12-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UTI","item":"https://theomgdev.github.io/UTI/"},{"@type":"ListItem","position":2,"name":"Experiments","item":"https://theomgdev.github.io/UTI/experiments/"},{"@type":"ListItem","position":3,"name":"E1","item":"https://theomgdev.github.io/UTI/experiments/learning-rule-drift/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/UTI/"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="0" width="5" height="5" fill="currentColor"/><rect x="6.5" y="0" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="0" width="5" height="5" fill="currentColor"/><rect x="0" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="6.5" y="6.5" width="5" height="5" fill="currentColor"/><rect x="13" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="0" y="13" width="5" height="5" fill="currentColor"/><rect x="6.5" y="13" width="5" height="5" fill="currentColor"/><rect x="13" y="13" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>UTI</span><span class="sub">/ second edition</span></a>
+    <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/UTI/paper/">Paper</a>
+      <a href="/UTI/experiments/" aria-current="page">Experiments</a>
+      <a href="/UTI/#cite">Cite</a>
+      <a href="/UTI/tr/" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="https://github.com/theomgdev/UTI" rel="noopener">GitHub</a>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 0.8v2M8 13.2v2M0.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8a3.2 3.2 0 0 1 0 6.4z" fill="currentColor"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap lab-hero">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/UTI/">UTI</a> / <a href="/UTI/experiments/">Experiments</a> / E1</nav>
+  <p class="kicker">Experiment E1 · paper §4.1</p>
+  <h1>The 2025 learning rule hides a drift</h1>
+  <div class="claim">
+    <blockquote><p style="margin:0">“weight_change = ±(learning_rate / max(|output_diff|, ε)) ... smaller output differences create stronger weight modifications, naturally promoting synchronization between correlated neurons.”</p><cite>UTI 2025, §1.1</cite></blockquote>
+    <div class="verdict"><span class="stamp fixed">Broken, then fixed</span><span class="key">capacity grows like N^0.53 instead of N^1.03</span></div>
+  </div>
+  <p class="tldr">With on/off units, the inverse-difference rule only ever does two things: add η/ε when two units agree and subtract η/2 when they disagree. That is ordinary Hebbian learning plus a constant added to every weight on every step. The constant caps memory at about √N patterns and makes every failure look the same: all units end up agreeing.</p>
+</div>
+<div class="wrap">
+
+<section class="lab" aria-labelledby="e1a">
+  <header><h3 id="e1a">One loop, two rules</h3><span class="unit-legend"><span><i class="on"></i>unit on (+1)</span><span><i class="off"></i>off (−1)</span></span></header>
+  <p class="intro">Both networks store the same loop of P random patterns and start from the same cue, with 10% of the bits flipped. Time runs down each picture; each column is one unit. A healthy loop looks like changing texture. Consensus looks like solid stripes.</p>
+  <div class="controls">
+    <label class="ctl"><span>Units N</span><select id="e1-n"><option value="100">100</option><option value="200">200</option><option value="400" selected>400</option><option value="800">800</option></select></label>
+    <label class="ctl"><span>Loop length P <output for="e1-p"></output></span><input type="range" id="e1-p" min="2" max="180" step="1" value="8"></label>
+    <label class="ctl"><span>ε of the 2025 rule</span><select id="e1-eps"><option value="0.01" selected>0.01</option><option value="0.1">0.1</option><option value="0.5">0.5</option><option value="1">1</option><option value="2">2 (no drift)</option></select></label>
+    <button class="btn ghost small" id="e1-new" type="button">New patterns</button>
+  </div>
+  <div class="raster-pair">
+    <figure><canvas id="e1-raster-h" class="units" aria-label="Raster of the centred Hebb network"></canvas><figcaption><span class="swatch" style="background:var(--s1)"></span>centred Hebb · recall <b id="e1-hebb-r">–</b> · consensus <b id="e1-hebb-c">–</b></figcaption></figure>
+    <figure><canvas id="e1-raster-k" class="units" aria-label="Raster of the 2025 rule network"></canvas><figcaption><span class="swatch" style="background:var(--s2)"></span><span id="e1-kern-label">2025 rule</span> · recall <b id="e1-kern-r">–</b> · consensus <b id="e1-kern-c">–</b></figcaption></figure>
+  </div>
+  <div class="out" style="margin-top:1.25rem">
+    <div id="e1-chart-a"></div>
+    <div>
+      <p class="chart-title">Where the drift comes from</p>
+      <p>For on/off units the 2025 rule is exactly</p>
+      <p class="eq mono">ΔW = <b id="e1-A">–</b> · x<sub>j</sub>x<sub>i</sub> &nbsp;+&nbsp; <b id="e1-D">–</b></p>
+      <p>The first term is Hebb. The second is added to every weight, every step, whatever the units do. After storing this loop the drift on each weight is <b id="e1-DP">–</b>.</p>
+      <p class="muted" id="e1-ratio"></p>
+      <p class="muted">Recall is the mean overlap with the loop over its last P steps: 1 is perfect, 0 is chance. Consensus |⟨x⟩| is 1 when every unit has the same sign.</p>
+    </div>
+  </div>
+</section>
+<section class="lab" aria-labelledby="e1b">
+  <header><h3 id="e1b">Measure the capacity yourself</h3></header>
+  <p class="intro">Capacity is the longest loop the network replays with overlap at least 0.9, from a 10% corrupted start. Hollow markers are the paper’s numbers (Python, 5 seeds). Press the button to run the same sweep here, with 3 seeds.</p>
+  <div class="controls"><div><div class="btn-row"><button class="btn" id="e1-sweep" type="button">Run the capacity sweep</button><label class="check"><input type="checkbox" id="e1-800"> include N = 800 (a few seconds more)</label></div><div class="progress"><i id="e1-sweep-bar"></i></div><p class="status" id="e1-sweep-status"></p></div></div>
+  <div id="e1-chart-b"></div>
+  <div class="readouts"><p class="muted mono" id="e1-fit-paper" style="font-size:.78rem;margin:0"></p></div>
+  <p class="mono" id="e1-fit-live" style="font-size:.78rem"></p>
+  <p class="honest">What runs here: the same model and the same closed-form weights as the Python script, in plain JavaScript in a Web Worker. Fields are computed through the low-rank form of W, which is exact, not an approximation. Your browser uses its own random seeds, so numbers move a little around the paper’s.</p>
+</section>
+<section aria-labelledby="paperfig">
+  <div class="two">
+    <figure class="paper-fig"><a href="/UTI/assets/img/figures/e1_kernel_drift.png"><img src="/UTI/assets/img/figures/e1_kernel_drift.png" alt="Figure 1 of the paper. Left: loop capacity versus network size (log-log). Centred Hebb grows linearly (fitted exponent 1.03); the kernel rule grows like the square root (exponent 0.53 at ε = 0.01). At ε = 2 the drift vanishes and the kernel curve lands exactly on centred Hebb. Right: at N = 400, the kernel rule’s recall collapses at P ≈ 8 at the same moment that almost all units take the same sign." loading="lazy" width="1300" height="480"></a><figcaption>Figure 1 of the paper. Left: loop capacity versus network size (log-log). Centred Hebb grows linearly (fitted exponent 1.03); the kernel rule grows like the square root (exponent 0.53 at ε = 0.01). At ε = 2 the drift vanishes and the kernel curve lands exactly on centred Hebb. Right: at N = 400, the kernel rule’s recall collapses at P ≈ 8 at the same moment that almost all units take the same sign.</figcaption></figure>
+    <div>
+      <h2 id="paperfig" style="font-size:1.3rem;margin-bottom:.8rem">Reproduce it in Python</h2>
+      <p>The numbers on this page come from <a href="https://github.com/theomgdev/UTI/blob/main/experiments/e1_kernel_drift.py"><code>experiments/e1_kernel_drift.py</code></a>. It fixes its seeds, so a rerun gives the same numbers on the same NumPy version.</p>
+      <div class="copy-wrap"><pre id="cmd-E1"><code>git clone https://github.com/theomgdev/UTI.git
+cd UTI && pip install -r requirements.txt
+cd experiments && python e1_kernel_drift.py</code></pre><button class="copy" type="button" data-copy="#cmd-E1">Copy</button></div>
+      <p class="btn-row"><a class="btn ghost small" href="/UTI/paper/#4-1-the-rule-hides-a-drift-e1">Read §4.1 in the paper</a><a class="btn ghost small" href="https://github.com/theomgdev/UTI/blob/main/results/e1_kernel_drift.json">Raw results (JSON)</a></p>
+    </div>
+  </div>
+  <nav class="pager" aria-label="More experiments">
+    <a href="/UTI/experiments/"><span>←</span>All experiments</a>
+    <a href="/UTI/experiments/loops-working-memory/" rel="next" style="text-align:right"><span>next →</span>E2 · Loops are working memory</a>
+  </nav>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p>Correlation-Seeking Networks, Put to the Test. The Unified Theory of Intelligence (UTI), second edition.</p>
+      <p>By <a href="https://theomgdev.github.io/">Cahit Karahan</a>. Code and text under the MIT license.</p>
+    </div>
+    <div>
+      <h2>Read</h2>
+      <ul>
+        <li><a href="/UTI/paper/">The paper</a></li>
+        <li><a href="/UTI/experiments/">Experiments</a></li>
+        <li><a href="/UTI/whitepaper-2025/">The 2025 whitepaper</a></li>
+        <li><a href="/UTI/tr/">Türkçe</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Code</h2>
+      <ul>
+        <li><a href="https://github.com/theomgdev/UTI">GitHub repository</a></li>
+        <li><a href="https://github.com/theomgdev/UTI/discussions">Discussions</a></li>
+        <li><a href="https://github.com/theomgdev/UTI/issues">Issues</a></li>
+        <li><a href="/UTI/cite.bib">BibTeX</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="/UTI/assets/js/site.js?v=20261220" defer></script>
+<script type="module" src="/UTI/assets/js/labs/e1.js?v=20261220"></script>
+</body>
+</html>

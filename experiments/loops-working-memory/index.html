@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2: Loops are working memory, and their size is known · UTI experiments</title>
+<meta name="description" content="With the drift removed, UTI loops replay sequences up to a load of 0.27 N, the known theoretical limit. Watch a network &quot;think&quot; until it settles, right in your browser.">
+<link rel="canonical" href="https://theomgdev.github.io/UTI/experiments/loops-working-memory/">
+
+<meta name="author" content="Cahit Karahan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
+<meta property="og:title" content="Loops are working memory, and their size is known (UTI E2)">
+<meta property="og:description" content="With the drift removed, UTI loops replay sequences up to a load of 0.27 N, the known theoretical limit. Watch a network &quot;think&quot; until it settles, right in your browser.">
+<meta property="og:url" content="https://theomgdev.github.io/UTI/experiments/loops-working-memory/">
+<meta property="og:image" content="https://theomgdev.github.io/UTI/og/e2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two grids of units replaying a loop: one keeps its pattern, one collapses into a single colour.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loops are working memory, and their size is known (UTI E2)">
+<meta name="twitter:description" content="With the drift removed, UTI loops replay sequences up to a load of 0.27 N, the known theoretical limit. Watch a network &quot;think&quot; until it settles, right in your browser.">
+<meta name="twitter:image" content="https://theomgdev.github.io/UTI/og/e2.png">
+
+<link rel="icon" href="/UTI/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/UTI/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/UTI/apple-touch-icon.png">
+<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/UTI/assets/css/site.css?v=20261220">
+
+<script>try{var t=localStorage.getItem('uti-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',function(e){__err.push(e.target&&e.target!==window&&(e.target.src||e.target.href)?'load failed: '+(e.target.src||e.target.href):e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__err.push('promise: '+(e.reason&&e.reason.message||e.reason))});addEventListener('load',function(){setTimeout(function(){var d=document.createElement('pre');d.id='debug-errors';d.textContent='errors: '+(__err.length?__err.join('
+'):'none');document.body.prepend(d)},5000)})}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://theomgdev.github.io/UTI/experiments/loops-working-memory/","name":"E2: Loops are working memory, and their size is known","description":"With the drift removed, UTI loops replay sequences up to a load of 0.27 N, the known theoretical limit. Watch a network \"think\" until it settles, right in your browser.","isPartOf":{"@id":"https://theomgdev.github.io/UTI/#website"},"about":{"@id":"https://theomgdev.github.io/UTI/paper/#article"},"author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"inLanguage":"en"},{"@type":"Dataset","name":"UTI experiment E2 results: Loops are working memory","description":"Remove the drift and a loop is a sequence stored by the temporal Hebbian rule. Theory says it survives until the load P/N reaches about 0.269, and that is where it breaks, at every network size. The claim that the network \"thinks until it reaches a conclusion\" holds too: the more ambiguous the cue, the longer it takes to settle. Raw results of experiments/e2_loops.py, reported in §4.2 of the paper.","url":"https://theomgdev.github.io/UTI/experiments/loops-working-memory/","creator":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":["Hebbian learning","recurrent neural networks","associative memory","sequence memory","continual learning","synaptic scaling"],"isBasedOn":"https://github.com/theomgdev/UTI/blob/main/experiments/e2_loops.py","citation":"https://theomgdev.github.io/UTI/paper/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/theomgdev/UTI/main/results/e2_loops.json"}],"datePublished":"2026-12-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UTI","item":"https://theomgdev.github.io/UTI/"},{"@type":"ListItem","position":2,"name":"Experiments","item":"https://theomgdev.github.io/UTI/experiments/"},{"@type":"ListItem","position":3,"name":"E2","item":"https://theomgdev.github.io/UTI/experiments/loops-working-memory/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/UTI/"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="0" width="5" height="5" fill="currentColor"/><rect x="6.5" y="0" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="0" width="5" height="5" fill="currentColor"/><rect x="0" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="6.5" y="6.5" width="5" height="5" fill="currentColor"/><rect x="13" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="0" y="13" width="5" height="5" fill="currentColor"/><rect x="6.5" y="13" width="5" height="5" fill="currentColor"/><rect x="13" y="13" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>UTI</span><span class="sub">/ second edition</span></a>
+    <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/UTI/paper/">Paper</a>
+      <a href="/UTI/experiments/" aria-current="page">Experiments</a>
+      <a href="/UTI/#cite">Cite</a>
+      <a href="/UTI/tr/" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="https://github.com/theomgdev/UTI" rel="noopener">GitHub</a>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 0.8v2M8 13.2v2M0.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8a3.2 3.2 0 0 1 0 6.4z" fill="currentColor"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap lab-hero">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/UTI/">UTI</a> / <a href="/UTI/experiments/">Experiments</a> / E2</nav>
+  <p class="kicker">Experiment E2 · paper §4.2</p>
+  <h1>Loops are working memory, and their size is known</h1>
+  <div class="claim">
+    <blockquote><p style="margin:0">“Internal loops form when groups of neurons consistently activate together, creating persistent activation cycles that maintain information across timesteps.”</p><cite>UTI 2025, §2.1</cite></blockquote>
+    <div class="verdict"><span class="stamp holds">Holds</span><span class="key">loops survive up to load 0.26 to 0.28; theory says 0.269</span></div>
+  </div>
+  <p class="tldr">Remove the drift and a loop is a sequence stored by the temporal Hebbian rule. Theory says it survives until the load P/N reaches about 0.269, and that is where it breaks, at every network size. The claim that the network "thinks until it reaches a conclusion" holds too: the more ambiguous the cue, the longer it takes to settle.</p>
+</div>
+<div class="wrap">
+
+<section class="lab" aria-labelledby="e2b">
+  <header><h3 id="e2b">Watch it think</h3><span class="unit-legend"><span><i class="on"></i>unit on (+1)</span><span><i class="off"></i>off (−1)</span></span></header>
+  <p class="intro">1,024 units, drawn as a 32 × 32 grid, hold a set of random memories (symmetric Hebb, fixed points). Start from a corrupted cue and let the network update until nothing changes. You can paint on the grid to flip units by hand. The memories are random bit patterns, as in the paper, so do not expect a picture.</p>
+  <div class="controls">
+    <label class="ctl"><span>Memory load P/N <output for="e2-load"></output></span><input type="range" id="e2-load" min="0.01" max="0.13" step="0.01" value="0.08"></label>
+    <label class="ctl"><span>Cue corruption <output for="e2-noise"></output></span><input type="range" id="e2-noise" min="0" max="0.48" step="0.01" value="0.3"></label>
+    <div class="btn-row"><button class="btn" id="e2-think" type="button">Think</button><button class="btn ghost" id="e2-stepbtn" type="button">One step</button><button class="btn ghost" id="e2-newcue" type="button">New cue</button></div>
+  </div>
+  <div class="out">
+    <div>
+      <canvas id="e2-state" class="units" style="width:100%;max-width:420px;aspect-ratio:1;touch-action:none;cursor:crosshair" aria-label="Current state of the network, paintable"></canvas>
+      <div class="readouts"><div class="readout"><span>step</span><b id="e2-step">0</b></div><div class="readout"><span>overlap with the memory</span><b id="e2-m">–</b></div></div>
+      <p id="e2-msg" class="muted" style="margin-top:.6rem"></p>
+    </div>
+    <div>
+      <p class="chart-title">The memory it should find</p>
+      <canvas id="e2-target" class="units" style="width:128px;aspect-ratio:1" aria-label="Target memory"></canvas>
+      <div id="e2-chart-b" style="margin-top:1rem"></div>
+    </div>
+  </div>
+</section>
+<section class="lab" aria-labelledby="e2t">
+  <header><h3 id="e2t">Ambiguity costs time</h3></header>
+  <p class="intro">Steps until the state stops changing, against how much of the cue was corrupted, for four memory loads (N = 1,000, 10 cues per network). Above about 35% corruption at higher loads the network sometimes never settles within 60 steps. Hollow markers are the paper; run the sweep to add yours.</p>
+  <div class="controls"><div><div class="btn-row"><button class="btn" id="e2-tsweep" type="button">Run the settling sweep</button></div><div class="progress"><i id="e2-tsweep-bar"></i></div><p class="status" id="e2-tsweep-status"></p></div></div>
+  <div id="e2-chart-t"></div>
+</section>
+<section class="lab" aria-labelledby="e2a">
+  <header><h3 id="e2a">How long can a loop be?</h3></header>
+  <p class="intro">Store a loop of P = αN random patterns with temporal Hebb, start it from a perfect copy of the first pattern and let it replay for 60 steps. Below α ≈ 0.27 it keeps going. Above, it falls apart. This is the known theory of sequence memory, and the experiment is mostly a check that the code is right.</p>
+  <div class="controls">
+    <label class="ctl"><span>Units N</span><select id="e2-n"><option value="500">500</option><option value="1000" selected>1,000</option><option value="2000">2,000</option></select></label>
+    <label class="ctl"><span>Load α = P/N <output for="e2-alpha"></output></span><input type="range" id="e2-alpha" min="0.1" max="0.4" step="0.01" value="0.22"></label>
+  </div>
+  <div class="out">
+    <div><div id="e2-chart-a"></div><div class="readouts"><div class="readout"><span>overlap at step 60</span><b id="e2-a-final">–</b></div><div class="readout"><span>the loop</span><b id="e2-a-word">–</b></div></div></div>
+    <div><div id="e2-chart-sweep"></div><div><div class="btn-row"><button class="btn" id="e2-sweep" type="button">Sweep α for this N</button></div><div class="progress"><i id="e2-sweep-bar"></i></div><p class="status" id="e2-sweep-status"></p></div></div>
+  </div>
+  <p class="honest">Honest caveats, from the paper: this is known physics from 1986 to 1998, so it is a confirmation, and the credit for the mechanism goes to those papers. A loop replays what was learned; it does not by itself hold new information, such as a phone number you just heard.</p>
+</section>
+<section aria-labelledby="paperfig">
+  <div class="two">
+    <figure class="paper-fig"><a href="/UTI/assets/img/figures/e2_loops.png"><img src="/UTI/assets/img/figures/e2_loops.png" alt="Figure 2 of the paper. Left: overlap after 60 steps of free replay versus load. All three sizes break between 0.26 and 0.28, on top of the theoretical 0.269 (dotted). Right: fixed-point memories at N = 1,000. The more corrupted the cue, the longer the network takes to settle." loading="lazy" width="1300" height="480"></a><figcaption>Figure 2 of the paper. Left: overlap after 60 steps of free replay versus load. All three sizes break between 0.26 and 0.28, on top of the theoretical 0.269 (dotted). Right: fixed-point memories at N = 1,000. The more corrupted the cue, the longer the network takes to settle.</figcaption></figure>
+    <div>
+      <h2 id="paperfig" style="font-size:1.3rem;margin-bottom:.8rem">Reproduce it in Python</h2>
+      <p>The numbers on this page come from <a href="https://github.com/theomgdev/UTI/blob/main/experiments/e2_loops.py"><code>experiments/e2_loops.py</code></a>. It fixes its seeds, so a rerun gives the same numbers on the same NumPy version.</p>
+      <div class="copy-wrap"><pre id="cmd-E2"><code>git clone https://github.com/theomgdev/UTI.git
+cd UTI && pip install -r requirements.txt
+cd experiments && python e2_loops.py</code></pre><button class="copy" type="button" data-copy="#cmd-E2">Copy</button></div>
+      <p class="btn-row"><a class="btn ghost small" href="/UTI/paper/#4-2-loops-are-working-memory-and-their-size-is-known-e2">Read §4.2 in the paper</a><a class="btn ghost small" href="https://github.com/theomgdev/UTI/blob/main/results/e2_loops.json">Raw results (JSON)</a></p>
+    </div>
+  </div>
+  <nav class="pager" aria-label="More experiments">
+    <a href="/UTI/experiments/learning-rule-drift/" rel="prev"><span>← previous</span>E1 · The rule hides a drift</a>
+    <a href="/UTI/experiments/binary-units-weight-budget/" rel="next" style="text-align:right"><span>next →</span>E5 · Binary units need a budget</a>
+  </nav>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p>Correlation-Seeking Networks, Put to the Test. The Unified Theory of Intelligence (UTI), second edition.</p>
+      <p>By <a href="https://theomgdev.github.io/">Cahit Karahan</a>. Code and text under the MIT license.</p>
+    </div>
+    <div>
+      <h2>Read</h2>
+      <ul>
+        <li><a href="/UTI/paper/">The paper</a></li>
+        <li><a href="/UTI/experiments/">Experiments</a></li>
+        <li><a href="/UTI/whitepaper-2025/">The 2025 whitepaper</a></li>
+        <li><a href="/UTI/tr/">Türkçe</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Code</h2>
+      <ul>
+        <li><a href="https://github.com/theomgdev/UTI">GitHub repository</a></li>
+        <li><a href="https://github.com/theomgdev/UTI/discussions">Discussions</a></li>
+        <li><a href="https://github.com/theomgdev/UTI/issues">Issues</a></li>
+        <li><a href="/UTI/cite.bib">BibTeX</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="/UTI/assets/js/site.js?v=20261220" defer></script>
+<script type="module" src="/UTI/assets/js/labs/e2.js?v=20261220"></script>
+</body>
+</html>

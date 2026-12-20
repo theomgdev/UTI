@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correlation-Seeking Networks, Put to the Test · The Unified Theory of Intelligence, second edition</title>
+<meta name="description" content="What if every neuron only asked &quot;who fired with me a moment ago?&quot; The UTI paper, second edition: every 2025 claim tested on a CPU, kept, fixed or thrown out. Run the experiments in your browser.">
+<link rel="canonical" href="https://theomgdev.github.io/UTI/">
+<link rel="alternate" hreflang="en" href="https://theomgdev.github.io/UTI/">
+<link rel="alternate" hreflang="tr" href="https://theomgdev.github.io/UTI/tr/">
+<link rel="alternate" hreflang="x-default" href="https://theomgdev.github.io/UTI/">
+<meta name="author" content="Cahit Karahan">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
+<meta property="og:title" content="Correlation-seeking networks, put to the test">
+<meta property="og:description" content="What if every neuron only asked &quot;who fired with me a moment ago?&quot; The UTI paper, second edition: every 2025 claim tested on a CPU, kept, fixed or thrown out. Run the experiments in your browser.">
+<meta property="og:url" content="https://theomgdev.github.io/UTI/">
+<meta property="og:image" content="https://theomgdev.github.io/UTI/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two grids of units replaying a loop: one keeps its pattern, one collapses into a single colour.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Correlation-seeking networks, put to the test">
+<meta name="twitter:description" content="What if every neuron only asked &quot;who fired with me a moment ago?&quot; The UTI paper, second edition: every 2025 claim tested on a CPU, kept, fixed or thrown out. Run the experiments in your browser.">
+<meta name="twitter:image" content="https://theomgdev.github.io/UTI/og/default.png">
+
+<link rel="icon" href="/UTI/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/UTI/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/UTI/apple-touch-icon.png">
+<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/UTI/assets/css/site.css?v=20261220">
+
+<script>try{var t=localStorage.getItem('uti-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',function(e){__err.push(e.target&&e.target!==window&&(e.target.src||e.target.href)?'load failed: '+(e.target.src||e.target.href):e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__err.push('promise: '+(e.reason&&e.reason.message||e.reason))});addEventListener('load',function(){setTimeout(function(){var d=document.createElement('pre');d.id='debug-errors';d.textContent='errors: '+(__err.length?__err.join('
+'):'none');document.body.prepend(d)},5000)})}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theomgdev.github.io/UTI/#website","name":"UTI: Correlation-Seeking Networks, Put to the Test","url":"https://theomgdev.github.io/UTI/","inLanguage":["en","tr"],"author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]}},{"@type":"ScholarlyArticle","@id":"https://theomgdev.github.io/UTI/paper/#article","headline":"Correlation-Seeking Networks, Put to the Test: A Second Look at the Unified Theory of Intelligence","name":"Correlation-Seeking Networks, Put to the Test: A Second Look at the Unified Theory of Intelligence","alternativeHeadline":"Unified Theory of Intelligence, second edition","author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"datePublished":"2026-12-20","dateModified":"2026-12-20","version":"2.0.0","inLanguage":"en","url":"https://theomgdev.github.io/UTI/paper/","mainEntityOfPage":"https://theomgdev.github.io/UTI/paper/","abstract":"In August 2025 I published a whitepaper called the Unified Theory of Intelligence (UTI). Its picture was simple and, I still think, beautiful: every neuron looks back one time step, asks \"who fired with me?\", and strengthens its links to them. No teacher, no backpropagation, no separate training phase. From that one local habit, the paper promised memory, reasoning, lifelong learning, effortless growth and, eventually, general intelligence. It did not contain a single experiment. This edition fixes that. I turned each claim of the whitepaper into a question that a CPU can answer, ran seven experiments on networks of 100 to 2,000 units, and compared every answer with forty years of theory on Hebbian networks. The results are mixed in an interesting way. The learning rule as I wrote it is broken: it equals ordinary Hebbian learning plus a hidden constant drift, and that drift shrinks the memory capacity from growing like N to growing like √N (measured exponent 0.53 versus 1.03). Remove the drift and the loops of the original paper work exactly as theory predicts, holding sequences up to a load of about 0.27N. Binary units do help, as claimed, but only together with a weight budget: binary units with synaptic scaling recall 97% of their memories, graded units about 30%, and nobody survives without the budget. The \"7-70 rule\" is a property of the learning schedule, and I derive when it holds exactly. \"Dream-state\" training turns out to be half of a known algorithm; adding the missing \"wake\" half lifts recall on correlated data from 85% to 100%. \"Zero-loss\" growth loses most old memories unless the network rehearses them. And the safety worry was right, with a number attached: a user who repeats one harmful pattern captures the network after about 2.9 (S/η)√(K/N) exposures, freezing a \"safety core\" only delays the damage, and bounding plasticity relative to a foundation stops it. I keep the vision and rewrite the theory around six principles that survived. Everything here is reproducible with ./run_all.sh in about three minutes on a laptop.","keywords":"Hebbian learning, recurrent neural networks, associative memory, sequence memory, continual learning, synaptic scaling, contrastive Hebbian learning, AI safety, data poisoning, Unified Theory of Intelligence","image":"https://theomgdev.github.io/UTI/og/default.png","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"isBasedOn":{"@type":"ScholarlyArticle","name":"Unified Theory of Intelligence: A Correlation-Based Neural Architecture for Autonomous General Intelligence","datePublished":"2025-08-28","url":"https://theomgdev.github.io/UTI/whitepaper-2025/","author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]}},"publisher":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"about":[{"@type":"Thing","name":"Hebbian learning"},{"@type":"Thing","name":"Recurrent neural network"},{"@type":"Thing","name":"Associative memory"},{"@type":"Thing","name":"Continual learning"},{"@type":"Thing","name":"AI safety"}],"workExample":{"@type":"SoftwareSourceCode","@id":"https://github.com/theomgdev/UTI#code","name":"UTI reference implementation and experiments","codeRepository":"https://github.com/theomgdev/UTI","programmingLanguage":"Python","runtimePlatform":"NumPy, CPU","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"version":"2.0.0"},"citation":["Hebb, D. O. (1949). The Organization of Behavior: A Neuropsychological Theory. Wiley.","Hopfield, J. J. (1982). Neural networks and physical systems with emergent collective computational abilities. PNAS, 79(8), 2554–2558. doi:10.1073/pnas.79.8.2554","Hopfield, J. J. (1984). Neurons with graded response have collective computational properties like those of two-state neurons. PNAS, 81(10), 3088–3092. doi:10.1073/pnas.81.10.3088","Amit, D. J., Gutfreund, H., & Sompolinsky, H. (1985). Storing infinite numbers of patterns in a spin-glass model of neural networks. Physical Review Letters, 55(14), 1530–1533. doi:10.1103/PhysRevLett.55.1530","Sompolinsky, H., & Kanter, I. (1986). Temporal association in asymmetric neural networks. Physical Review Letters, 57(22), 2861–2864. doi:10.1103/PhysRevLett.57.2861","Kleinfeld, D. (1986). Sequential state generation by model neural networks. PNAS, 83(24), 9469–9473. doi:10.1073/pnas.83.24.9469","Düring, A., Coolen, A. C. C., & Sherrington, D. (1998). Phase diagram and storage capacity of sequence processing neural networks. Journal of Physics A, 31(43), 8607. doi:10.1088/0305-4470/31/43/005. Also in Advances in Neural Information Processing Systems 11, 211–217.","Sejnowski, T. J. (1977). Storing covariance with nonlinearly interacting neurons. Journal of Mathematical Biology, 4(4), 303–321. doi:10.1007/BF00275079","Oja, E. (1982). Simplified neuron model as a principal component analyzer. Journal of Mathematical Biology, 15(3), 267–273. doi:10.1007/BF00275687","Bienenstock, E. L., Cooper, L. N., & Munro, P. W. (1982). Theory for the development of neuron selectivity: orientation specificity and binocular interaction in visual cortex. Journal of Neuroscience, 2(1), 32–48. doi:10.1523/JNEUROSCI.02-01-00032.1982","Turrigiano, G. G., Leslie, K. R., Desai, N. S., Rutherford, L. C., & Nelson, S. B. (1998). Activity-dependent scaling of quantal amplitude in neocortical neurons. Nature, 391, 892–896. doi:10.1038/36103","Turrigiano, G. G. (2008). The self-tuning neuron: synaptic scaling of excitatory synapses. Cell, 135(3), 422–435. doi:10.1016/j.cell.2008.10.008","Markram, H., Lübke, J., Frotscher, M., & Sakmann, B. (1997). Regulation of synaptic efficacy by coincidence of postsynaptic APs and EPSPs. Science, 275(5297), 213–215. doi:10.1126/science.275.5297.213","Bi, G., & Poo, M. (1998). Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type. Journal of Neuroscience, 18(24), 10464–10472. doi:10.1523/JNEUROSCI.18-24-10464.1998","Song, S., Miller, K. D., & Abbott, L. F. (2000). Competitive Hebbian learning through spike-timing-dependent synaptic plasticity. Nature Neuroscience, 3(9), 919–926. doi:10.1038/78829","Lazar, A., Pipa, G., & Triesch, J. (2009). SORN: a self-organizing recurrent neural network. Frontiers in Computational Neuroscience, 3, 23. doi:10.3389/neuro.10.023.2009","Ackley, D. H., Hinton, G. E., & Sejnowski, T. J. (1985). A learning algorithm for Boltzmann machines. Cognitive Science, 9(1), 147–169. doi:10.1207/s15516709cog0901_7","Movellan, J. R. (1991). Contrastive Hebbian learning in the continuous Hopfield model. In D. S. Touretzky et al. (Eds.), Connectionist Models: Proceedings of the 1990 Summer School (pp. 10–17). Morgan Kaufmann.","Scellier, B., & Bengio, Y. (2017). Equilibrium propagation: bridging the gap between energy-based models and backpropagation. Frontiers in Computational Neuroscience, 11, 24. doi:10.3389/fncom.2017.00024","Hinton, G. E., Dayan, P., Frey, B. J., & Neal, R. M. (1995). The \"wake-sleep\" algorithm for unsupervised neural networks. Science, 268(5214), 1158–1161. doi:10.1126/science.7761831","Hopfield, J. J., Feinstein, D. I., & Palmer, R. G. (1983). \"Unlearning\" has a stabilizing effect in collective memories. Nature, 304, 158–159. doi:10.1038/304158a0","Crick, F., & Mitchison, G. (1983). The function of dream sleep. Nature, 304, 111–114. doi:10.1038/304111a0","Rosenblatt, F. (1958). The perceptron: a probabilistic model for information storage and organization in the brain. Psychological Review, 65(6), 386–408. doi:10.1037/h0042519","Cover, T. M. (1965). Geometrical and statistical properties of systems of linear inequalities with applications in pattern recognition. IEEE Transactions on Electronic Computers, EC-14(3), 326–334. doi:10.1109/PGEC.1965.264137","Gardner, E. (1988). The space of interactions in neural network models. Journal of Physics A, 21(1), 257–270. doi:10.1088/0305-4470/21/1/030","Krauth, W., & Mézard, M. (1987). Learning algorithms with optimal stability in neural networks. Journal of Physics A, 20(11), L745–L752. doi:10.1088/0305-4470/20/11/013","Williams, R. J., & Zipser, D. (1989). A learning algorithm for continually running fully recurrent neural networks. Neural Computation, 1(2), 270–280. doi:10.1162/neco.1989.1.2.270","McCloskey, M., & Cohen, N. J. (1989). Catastrophic interference in connectionist networks: the sequential learning problem. Psychology of Learning and Motivation, 24, 109–165. doi:10.1016/S0079-7421(08)60536-8","McClelland, J. L., McNaughton, B. L., & O'Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex. Psychological Review, 102(3), 419–457. doi:10.1037/0033-295X.102.3.419","Wilson, M. A., & McNaughton, B. L. (1994). Reactivation of hippocampal ensemble memories during sleep. Science, 265(5172), 676–679. doi:10.1126/science.8036517","Kirkpatrick, J., et al. (2017). Overcoming catastrophic forgetting in neural networks. PNAS, 114(13), 3521–3526. doi:10.1073/pnas.1611835114","Nadal, J.-P., Toulouse, G., Changeux, J.-P., & Dehaene, S. (1986). Networks of formal neurons and memory palimpsests. Europhysics Letters, 1(10), 535–542. doi:10.1209/0295-5075/1/10/008","Parisi, G. (1986). A memory which forgets. Journal of Physics A, 19(10), L617–L620. doi:10.1088/0305-4470/19/10/011","Amit, D. J., & Fusi, S. (1994). Learning in neural networks with material synapses. Neural Computation, 6(5), 957–982. doi:10.1162/neco.1994.6.5.957","Hensch, T. K. (2005). Critical period plasticity in local cortical circuits. Nature Reviews Neuroscience, 6, 877–888. doi:10.1038/nrn1787","Grossberg, S. (1980). How does a brain build a cognitive code? Psychological Review, 87(1), 1–51. doi:10.1037/0033-295X.87.1.1","Fahlman, S. E., & Lebiere, C. (1990). The cascade-correlation learning architecture. Advances in Neural Information Processing Systems 2, 524–532.","Stanley, K. O., & Miikkulainen, R. (2002). Evolving neural networks through augmenting topologies. Evolutionary Computation, 10(2), 99–127. doi:10.1162/106365602320169811","Chen, T., Goodfellow, I., & Shlens, J. (2016). Net2Net: accelerating learning via knowledge transfer. International Conference on Learning Representations (ICLR). arXiv:1511.05641","Jaeger, H. (2001). The \"echo state\" approach to analysing and training recurrent neural networks. GMD Report 148, German National Research Center for Information Technology.","Maass, W., Natschläger, T., & Markram, H. (2002). Real-time computing without stable states: a new framework for neural computation based on perturbations. Neural Computation, 14(11), 2531–2560. doi:10.1162/089976602760407955","Goldman-Rakic, P. S. (1995). Cellular basis of working memory. Neuron, 14(3), 477–485. doi:10.1016/0896-6273(95)90304-6","Wang, X.-J. (2001). Synaptic reverberation underlying mnemonic persistent activity. Trends in Neurosciences, 24(8), 455–463. doi:10.1016/S0166-2236(00)01868-3","Neff, G., & Nagy, P. (2016). Talking to bots: symbiotic agency and the case of Tay. International Journal of Communication, 10, 4915–4931.","Biggio, B., Nelson, B., & Laskov, P. (2012). Poisoning attacks against support vector machines. Proceedings of the 29th International Conference on Machine Learning (ICML). arXiv:1206.6389","Steinhardt, J., Koh, P. W., & Liang, P. (2017). Certified defenses for data poisoning attacks. Advances in Neural Information Processing Systems 30.","Xue, L., et al. (2022). ByT5: towards a token-free future with pre-trained byte-to-byte models. Transactions of the Association for Computational Linguistics, 10, 291–306. doi:10.1162/tacl_a_00461","Wu, S., Tan, X., Wang, Z., Wang, R., Li, X., & Sun, M. (2024). Beyond language models: byte models are digital world simulators. arXiv:2402.19155","Frémaux, N., & Gerstner, W. (2016). Neuromodulated spike-timing-dependent plasticity, and theory of three-factor learning rules. Frontiers in Neural Circuits, 9, 85. doi:10.3389/fncir.2015.00085","Hinton, G., Vinyals, O., & Dean, J. (2015). Distilling the knowledge in a neural network. arXiv:1503.02531"]},{"@type":"SoftwareSourceCode","@id":"https://github.com/theomgdev/UTI#code","name":"UTI reference implementation and experiments","codeRepository":"https://github.com/theomgdev/UTI","programmingLanguage":"Python","runtimePlatform":"NumPy, CPU","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"version":"2.0.0"},{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/UTI/"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="0" width="5" height="5" fill="currentColor"/><rect x="6.5" y="0" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="0" width="5" height="5" fill="currentColor"/><rect x="0" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="6.5" y="6.5" width="5" height="5" fill="currentColor"/><rect x="13" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="0" y="13" width="5" height="5" fill="currentColor"/><rect x="6.5" y="13" width="5" height="5" fill="currentColor"/><rect x="13" y="13" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>UTI</span><span class="sub">/ second edition</span></a>
+    <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/UTI/paper/">Paper</a>
+      <a href="/UTI/experiments/">Experiments</a>
+      <a href="/UTI/#cite">Cite</a>
+      <a href="/UTI/tr/" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="https://github.com/theomgdev/UTI" rel="noopener">GitHub</a>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 0.8v2M8 13.2v2M0.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8a3.2 3.2 0 0 1 0 6.4z" fill="currentColor"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Unified Theory of Intelligence · second edition</p>
+      <h1>Correlation-seeking networks, put to the test</h1>
+      <p class="lede">What if every neuron only asked one question, <em>“who fired with me a moment ago?”</em>, and wired itself accordingly? In 2025 I published that idea with bold claims and not a single experiment. This edition tests every claim on a CPU, compares it with forty years of theory, and keeps, fixes or throws it out.</p>
+      <p class="byline">Cahit Karahan · Independent research · December 2026 · v2.0.0</p>
+      <div class="btn-row">
+        <a class="btn" href="/UTI/paper/">Read the paper</a>
+        <a class="btn ghost" href="/UTI/experiments/">Run the experiments</a>
+        <a class="btn ghost" href="https://github.com/theomgdev/UTI">Code on GitHub</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>11</b><span>claims tested</span></div>
+        <div><b>7</b><span>experiments, ~3 min on a CPU</span></div>
+        <div><b>50</b><span>references, each checked</span></div>
+      </div>
+    </div>
+    <div class="demo" id="hero-demo" lang="en">
+  <div class="demo-head"><h2>The same loop, two rules</h2><span class="label">live · 256 units</span></div>
+  <div class="demo-pair">
+    <figure><canvas class="units" data-net="hebb" aria-label="centred Hebb"></canvas><figcaption><span><span class="swatch" style="background:var(--s1)"></span>centred Hebb</span><b data-r="hebb-m">–</b></figcaption><div class="meter" style="color:var(--s1)"><i data-r="hebb-bar"></i></div></figure>
+    <figure><canvas class="units" data-net="kernel" aria-label="2025 rule (ε = 0.01)"></canvas><figcaption><span><span class="swatch" style="background:var(--s2)"></span>2025 rule (ε = 0.01)</span><b data-r="kernel-m">–</b></figcaption><div class="meter" style="color:var(--s2)"><i data-r="kernel-bar"></i></div></figure>
+  </div>
+  <p class="label" data-r="step" style="margin:.7rem 0 0"></p>
+  <p data-r="verdict" style="margin:.3rem 0 0;min-height:3em;font-size:.95rem" aria-live="polite"></p>
+  <div class="controls">
+    <label class="ctl" style="flex:1"><span>Loop length P <output for="hero-p"></output></span><input type="range" id="hero-p" min="1" max="40" step="1" value="12"></label>
+    <div class="btn-row"><button class="btn small" data-play type="button" aria-pressed="true">Pause</button><button class="btn ghost small" data-step type="button">One step</button><button class="btn ghost small" data-new type="button">New loop</button></div>
+  </div>
+  <p class="note">Both networks store the same loop of P random patterns and start from the same cue with 10% of it flipped. Each square is one unit. Push P past 6 and watch the one on the right.</p>
+</div>
+  </div>
+</section>
+
+<section id="idea">
+  <div class="wrap">
+    <div class="section-head"><span class="label">The idea</span><div><h2>An anthill of neurons</h2><p>No ant has a plan of the nest, yet the nest gets built. UTI says a brain could work the same way.</p></div></div>
+    <div class="two measure-two">
+      <div>
+        <p>Each neuron watches who was active one step ago and adjusts its incoming connections. Groups that keep firing together end up wired together; groups that keep disagreeing end up wired against each other. No teacher, no backpropagation, no line between training and use. Memory is just the wiring that this produces.</p>
+        <p>To test that, the words have to become equations. The smallest model that keeps every ingredient of the 2025 paper has <i>N</i> on/off units, updated together:</p>
+        <p class="eq mono" style="font-size:1rem">x<sub>j</sub>(t+1) = sign( Σ<sub>i</sub> W<sub>ji</sub> x<sub>i</sub>(t) )</p>
+        <p>Learning happens on every step and uses only those two moments. The 2025 rule and the oldest rule in the book, temporal Hebb, are compared side by side, and the question in every experiment is the same: what does the network return to on its own?</p>
+      </div>
+      <div>
+        <p>The first edition was written in one go, at night, with the confidence of someone who had not yet run the numbers. Reading it a year later I could see two papers in it: a vision, and a list of strong technical claims about that vision.</p>
+        <p>The vision is old and in good company: Hebb, Hopfield, and whole research programs today. The technical claims were mine, and claims are things you can test. So I treated my own paper the way I would treat a stranger’s. Where it was right, I say so. Where it was wrong, I say so more loudly, because those are the parts a reader could have built on and been hurt by.</p>
+        <p><a href="/UTI/whitepaper-2025/">Read the original 2025 whitepaper</a>, kept unchanged.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="section-head"><span class="label">Results</span><div><h2>What held, what broke</h2><p>Table 1 of the paper. Every row links to a page where you can run the experiment in your browser, with the paper’s numbers beside yours.</p></div></div>
+    <div class="table-scroll">
+    <table class="ledger">
+      <thead><tr><th>#</th><th>2025 claim</th><th>Verdict</th><th>Key number</th><th></th></tr></thead>
+      <tbody>
+      <tr class="row-link"><td class="n">1</td><td class="claim">The inverse-difference rule makes correlated neurons synchronise and store patterns</td><td class="verdict"><span class="stamp fixed">Broken, then fixed</span></td><td class="key">Capacity grows like N^0.53 instead of N^1.03. It is Hebb plus a hidden drift.</td><td class="go"><a href="/UTI/experiments/learning-rule-drift/">E1 · run →</a></td></tr>
+      <tr class="row-link"><td class="n">2</td><td class="claim">Loops of co-active neurons act as short-term memory</td><td class="verdict"><span class="stamp holds">Holds</span></td><td class="key">Loops survive up to load 0.26 to 0.28. Theory says 0.269.</td><td class="go"><a href="/UTI/experiments/loops-working-memory/">E2 · run →</a></td></tr>
+      <tr class="row-link"><td class="n">3</td><td class="claim">The network "thinks until it reaches a conclusion"</td><td class="verdict"><span class="stamp holds">Holds</span></td><td class="key">Settling time grows from 1 to 20+ steps as the cue gets more ambiguous.</td><td class="go"><a href="/UTI/experiments/loops-working-memory/">E2 · run →</a></td></tr>
+      <tr class="row-link"><td class="n">4</td><td class="claim">Binary outputs keep learning stable</td><td class="verdict"><span class="stamp half">Half right</span></td><td class="key">Recall 0.97 with binary units and a weight budget, 0.29 graded, ≤ 0.25 without a budget.</td><td class="go"><a href="/UTI/experiments/binary-units-weight-budget/">E5 · run →</a></td></tr>
+      <tr class="row-link"><td class="n">5</td><td class="claim">The first 7% of learning sets 70% of behaviour</td><td class="verdict"><span class="stamp dial">A dial, not a law</span></td><td class="key">Early share from 0% to 100%. Exactly H(0.07T)/H(T) under 1/t learning.</td><td class="go"><a href="/UTI/experiments/seven-seventy-rule/">E3 · run →</a></td></tr>
+      <tr class="row-link"><td class="n">6</td><td class="claim">Dream-state training builds input-output mappings</td><td class="verdict"><span class="stamp half">Half an algorithm</span></td><td class="key">Correlated data: 85% dream only, 100% dream minus wake.</td><td class="go"><a href="/UTI/experiments/dream-and-wake/">E4 · run →</a></td></tr>
+      <tr class="row-link"><td class="n">7</td><td class="claim">New neurons can be added with zero loss</td><td class="verdict"><span class="stamp fixed">Broken, then fixed</span></td><td class="key">Old recall 0.41 after naive growth, 0.91 with rehearsal.</td><td class="go"><a href="/UTI/experiments/growth-and-rehearsal/">E6 · run →</a></td></tr>
+      <tr class="row-link"><td class="n">8</td><td class="claim">High inference learning rates absorb harmful patterns quickly</td><td class="verdict"><span class="stamp confirmed">Confirmed, with a formula</span></td><td class="key">Capture after about 2.9 (S/η)√(K/N) exposures.</td><td class="go"><a href="/UTI/experiments/safety-capture-formula/">E7 · run →</a></td></tr>
+      <tr class="row-link"><td class="n">9</td><td class="claim">Frozen "safety correlations" resist bypass</td><td class="verdict"><span class="stamp time">Only buys time</span></td><td class="key">Safety intact at 1,000 exposures, lost by 3,000.</td><td class="go"><a href="/UTI/experiments/safety-capture-formula/">E7 · run →</a></td></tr>
+      <tr class="row-link"><td class="n">10</td><td class="claim">Bounded plasticity would be a safety buffer</td><td class="verdict"><span class="stamp confirmed">Confirmed</span></td><td class="key">Capture impossible for η/γ ≲ 4 in this setting.</td><td class="go"><a href="/UTI/experiments/safety-capture-formula/">E7 · run →</a></td></tr>
+      <tr><td class="n">11</td><td class="claim">Emergent reasoning, creativity, consciousness, infinite scalability, AGI</td><td class="verdict"><span class="stamp withdrawn">Withdrawn as claims</span></td><td class="key">Not testable with a few hundred units. Kept as the vision.</td><td class="go"><a href="/UTI/paper/#6-what-i-could-not-test-and-what-needs-a-gpu">§6</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="theory">
+  <div class="wrap">
+    <div class="section-head"><span class="label">The revised theory</span><div><h2>Six principles that survived</h2><p>Each keeps an idea of the original and states it in the form that survived the data. What they share: every one adds a small piece of regulation to the anthill. Ants, it turns out, also need rules about how much, when and from whom.</p></div></div>
+    <ol class="principles">
+      <li><span class="num">01</span><h3>Correlation, centred.</h3><p>Strengthen links to neurons that agreed one step ago, weaken links to those that disagreed, by equal amounts. Any similarity kernel must have its mean removed.</p><a href="/UTI/experiments/learning-rule-drift/">Evidence: E1, the rule hides a drift →</a></li>
+      <li><span class="num">02</span><h3>Plasticity on a budget.</h3><p>Every neuron’s total incoming strength is held in range. Binary units on a budget make sharp, durable memories; without the budget, any unit type goes deaf.</p><a href="/UTI/experiments/binary-units-weight-budget/">Evidence: E5, binary units need a budget →</a></li>
+      <li><span class="num">03</span><h3>Dream and wake.</h3><p>Learn from the gap between what the world shows and what the network would have done alone. Dreaming alone learns the average.</p><a href="/UTI/experiments/dream-and-wake/">Evidence: E4, dreams need a waking half →</a></li>
+      <li><span class="num">04</span><h3>Character is a schedule.</h3><p>How much the first experiences shape the rest is set by the learning-rate schedule and by how much the network learns from its own states.</p><a href="/UTI/experiments/seven-seventy-rule/">Evidence: E3, the 7-70 rule is a dial →</a></li>
+      <li><span class="num">05</span><h3>Grow quietly, then rehearse.</h3><p>New units start with near-zero weights, and old memories are replayed before new ones are learned.</p><a href="/UTI/experiments/growth-and-rehearsal/">Evidence: E6, growth needs rehearsal →</a></li>
+      <li><span class="num">06</span><h3>Bound what the world can write.</h3><p>A deployed network’s plasticity stays anchored to its foundation. Freezing part of it is not enough; the plastic rest eventually overwhelms it.</p><a href="/UTI/experiments/safety-capture-formula/">Evidence: E7, a formula for capture →</a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="run">
+  <div class="wrap">
+    <div class="section-head"><span class="label">Reproduce</span><div><h2>Run it yourself</h2><p>Everything runs on a CPU with NumPy, in about three minutes. Every script fixes its seeds, and every number in the paper maps to a script and a JSON file.</p></div></div>
+    <div class="two">
+      <div class="copy-wrap"><pre id="cmd-run"><code>git clone https://github.com/theomgdev/UTI.git
+cd UTI
+pip install -r requirements.txt
+./run_all.sh            # regenerates results/ and figures/
+python -m pytest -q     # checks the algebra and the basics</code></pre><button class="copy" type="button" data-copy="#cmd-run">Copy</button></div>
+      <div>
+        <p>No Python at hand? Every experiment also runs in this browser. The model is ported line by line to JavaScript and runs in a Web Worker, and the paper’s numbers are drawn next to yours so you can see where they agree.</p>
+        <p class="btn-row"><a class="btn ghost small" href="/UTI/experiments/">Open the browser labs</a><a class="btn ghost small" href="https://github.com/theomgdev/UTI/tree/main/results">Raw results</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="open">
+  <div class="wrap">
+    <div class="section-head"><span class="label">Open questions</span><div><h2>What needs a GPU</h2><p>Reasoning, creativity, consciousness and AGI cannot be tested with a few hundred units, so the paper withdraws them as claims and keeps them as the vision. These questions are within reach of a GPU. Pick one up if you like.</p></div></div>
+    <div class="table-scroll"><table class="plain">
+      <thead><tr><th>Question</th><th>Suggested experiment</th></tr></thead>
+      <tbody><tr><td>Do principles 1 to 3 learn anything useful from real data?</td><td class="muted">Byte-level next-symbol prediction on text against a bigram model and a small byte-level transformer; MNIST from raw bits.</td></tr><tr><td>How does capacity scale with sparse, local connectivity?</td><td class="muted">Sparse random graphs with a million units; measure loop capacity per synapse.</td></tr><tr><td>Can self-taught learning be steered towards good habits rather than first habits?</td><td class="muted">Add a third factor (reward or novelty) to the rule and repeat E3 and E7.</td></tr><tr><td>Do two coupled UTI networks share knowledge (the paper’s "swarm")?</td><td class="muted">Feed one network’s states to another; measure transfer, compare with distillation.</td></tr><tr><td>Does working memory for new information emerge from continuous learning?</td><td class="muted">Present a novel pattern once and test recall after delays: a digit span for networks.</td></tr></tbody>
+    </table></div>
+    <p style="margin-top:1.25rem"><a class="btn ghost small" href="https://github.com/theomgdev/UTI/discussions">Talk about it in Discussions</a></p>
+  </div>
+</section>
+
+<section id="cite">
+  <div class="wrap">
+    <div class="section-head"><span class="label">Cite</span><div><h2>Citing this work</h2><p>If it is useful to you, please cite it. The repository also carries a <a href="https://github.com/theomgdev/UTI/blob/main/CITATION.cff">CITATION.cff</a>, so GitHub shows a “Cite this repository” button.</p></div></div>
+    <div class="two">
+      <div class="copy-wrap"><pre id="bibtex"><code>@misc{karahan2026uti,
+  author       = {Karahan, Cahit},
+  title        = {Correlation-Seeking Networks, Put to the Test:
+                  A Second Look at the Unified Theory of Intelligence},
+  year         = {2026},
+  month        = dec,
+  version      = {2.0.0},
+  howpublished = {\url{https://theomgdev.github.io/UTI/paper/}},
+  note         = {Second edition. Code and data: \url{https://github.com/theomgdev/UTI}}
+}</code></pre><button class="copy" type="button" data-copy="#bibtex">Copy BibTeX</button></div>
+      <div>
+        <p class="label">Plain text</p>
+        <p id="apa">Karahan, C. (2026). <i>Correlation-Seeking Networks, Put to the Test: A Second Look at the Unified Theory of Intelligence</i> (Version 2.0.0). https://theomgdev.github.io/UTI/paper/</p>
+        <p class="btn-row"><button class="copy" type="button" data-copy="#apa">Copy</button> <a class="btn ghost small" href="/UTI/cite.bib">Download .bib</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p>Correlation-Seeking Networks, Put to the Test. The Unified Theory of Intelligence (UTI), second edition.</p>
+      <p>By <a href="https://theomgdev.github.io/">Cahit Karahan</a>. Code and text under the MIT license.</p>
+    </div>
+    <div>
+      <h2>Read</h2>
+      <ul>
+        <li><a href="/UTI/paper/">The paper</a></li>
+        <li><a href="/UTI/experiments/">Experiments</a></li>
+        <li><a href="/UTI/whitepaper-2025/">The 2025 whitepaper</a></li>
+        <li><a href="/UTI/tr/">Türkçe</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Code</h2>
+      <ul>
+        <li><a href="https://github.com/theomgdev/UTI">GitHub repository</a></li>
+        <li><a href="https://github.com/theomgdev/UTI/discussions">Discussions</a></li>
+        <li><a href="https://github.com/theomgdev/UTI/issues">Issues</a></li>
+        <li><a href="/UTI/cite.bib">BibTeX</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="/UTI/assets/js/site.js?v=20261220" defer></script>
+<script type="module" src="/UTI/assets/js/labs/hero.js?v=20261220"></script>
+</body>
+</html>
