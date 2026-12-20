@@ -1,0 +1,18 @@
+title: "[Q] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask anything about UTI: the paper, the code, a number, a figure. Short questions are fine.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: If it is about a specific claim, number or figure, say which one.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you have looked at or tried (optional)
+      description: A section of the paper, a script you ran, a value you got.

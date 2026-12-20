@@ -1,0 +1,40 @@
+name: community-check
+
+on:
+  push:
+    paths: ['.github/**']
+  pull_request:
+    paths: ['.github/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Bot logic and wording
+        run: node --test .github/scripts/community.test.js
+      - name: Templates are valid YAML
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys, yaml
+          bad = 0
+          for f in sorted(pathlib.Path('.github').rglob('*.yml')):
+              try:
+                  doc = yaml.safe_load(f.read_text(encoding='utf-8'))
+              except Exception as e:
+                  print(f"{f}: {e}"); bad = 1; continue
+              if 'DISCUSSION_TEMPLATE' in f.parts or ('ISSUE_TEMPLATE' in f.parts and f.name != 'config.yml'):
+                  if not isinstance(doc, dict) or not doc.get('body'):
+                      print(f"{f}: form has no body"); bad = 1
+                  ids = [b.get('id') for b in doc.get('body', []) if b.get('id')]
+                  if len(ids) != len(set(ids)):
+                      print(f"{f}: duplicate ids"); bad = 1
+          print('templates ok' if not bad else 'template problems'); sys.exit(bad)
+          PY

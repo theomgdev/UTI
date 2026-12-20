@@ -1,0 +1,29 @@
+{
+  "name": "UTI",
+  "maintainers": [
+    "theomgdev"
+  ],
+  "footer": "<sub>This first reply is automatic. Cahit reads every thread.</sub>",
+  "answerNudge": "Glad it helped, {user}! If one of the replies answered your question, you can pick it with **Mark as answer**, so it sits at the top for the next person who has the same question.",
+  "vars": {
+    "repo_url": "https://github.com/theomgdev/UTI",
+    "readme": "https://github.com/theomgdev/UTI#readme",
+    "readme_tr": "https://github.com/theomgdev/UTI/blob/main/README_TR.md",
+    "discussions": "https://github.com/theomgdev/UTI/discussions",
+    "issues": "https://github.com/theomgdev/UTI/issues",
+    "paper": "https://github.com/theomgdev/UTI/blob/main/PAPER.md"
+  },
+  "greeting": "Hi {user}, welcome! Glad you found UTI. A good place to start is the table in the [README]({readme}): nine claims from the 2025 whitepaper, and which of them held, broke or got fixed. The [paper]({paper}) has the full story. Questions, doubts and wild ideas are all welcome here.",
+  "turkishNote": "Türkçe yazabilirsin, cevap da Türkçe gelir. Türkçe özet: [README_TR.md]({readme_tr})",
+  "categories": {
+    "q-a": "Thanks for the question, {user}. Places that often hold the answer: [section 4 of the paper]({paper}#4-results) goes claim by claim with its experiment, [Appendix B]({paper}#appendix-b-reproducing-every-number) says where every number comes from, and `results/*.json` has the raw values. `./run_all.sh` regenerates everything on a CPU in about three minutes, so for a \"what if I change X\" question, trying it is often the fastest answer. When a reply solves it, please mark it as the answer.",
+    "ideas": "Thanks for the idea, {user}. Ideas go furthest here with a way to check them: which experiment (E1 to E7) it touches, what result you expect, and what result would prove it wrong. [Section 6 of the paper]({paper}#6-what-i-could-not-test-and-what-needs-a-gpu) lists the questions that still need a GPU, in case yours overlaps.",
+    "show-and-tell": "This is great to see, {user}, thanks for sharing. If it builds on a specific experiment or figure, a link to your code or numbers lets others try it too.",
+    "reproductions": "Thank you for running it, {user}. Reproductions are the most useful thing this repository can get, whether the numbers match or not. If they are not in the post yet, please add your CPU, Python and NumPy versions, and which `results/*.json` values differ. A mismatch is a finding, not a failure.",
+    "polls": "Thanks for the poll, {user}! A sentence on why the answer matters helps people vote with some thought behind it.",
+    "general": "Welcome, {user}, and thanks for starting the conversation. The [README]({readme}) and the [paper]({paper}) cover most of the background, in case they help while you wait for a reply.",
+    "default": "Welcome, {user}, and thanks for posting. The [README]({readme}) and the [paper]({paper}) cover most of the background, in case they help while you wait for a reply."
+  },
+  "firstIssue": "Thanks for your first issue here, {user}. If it is about a number or a figure, the script that made it is under `experiments/` and the raw value is in `results/`; pointing at both makes it quick to check. Open-ended questions are welcome in [Discussions]({discussions}) too.",
+  "firstPullRequest": "Thanks for your first pull request, {user}! Before review, `python -m pytest -q` should pass, and if the change touches an experiment, please say which `results/*.json` files changed and why. A change that makes a claim in the paper weaker is as welcome as one that makes it stronger."
+}

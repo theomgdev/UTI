@@ -1,0 +1,48 @@
+title: "[Repro] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for running it. Matching numbers and mismatches are both useful; a mismatch is a finding, not a failure.
+  - type: dropdown
+    id: experiment
+    attributes:
+      label: What you ran
+      multiple: true
+      options:
+        - E1 kernel drift
+        - E2 loops
+        - E3 primacy (7-70)
+        - E4 dream
+        - E5 binary stability
+        - E6 growth
+        - E7 safety
+        - Several / all
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Numbers match the paper
+        - Close, small differences
+        - Clearly different
+        - Could not run it
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Hardware, OS, Python and library versions.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: The values you got next to the ones in the paper, or the error. Paste logs here.
+    validations:
+      required: true

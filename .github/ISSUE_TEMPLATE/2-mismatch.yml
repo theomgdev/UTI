@@ -1,0 +1,29 @@
+name: A number does not match the paper
+description: You ran an experiment and got a different result than the paper reports.
+labels: [reproduction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking. Mismatches are findings. If you only want to share a run, matching or not, Discussions has a place for that too.
+  - type: input
+    id: where
+    attributes:
+      label: Which claim or figure
+      placeholder: "e.g. section 4.3, figure 2, results/e2_*.json"
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Paper value and your value
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: How you ran it
+      description: Command, seed if you changed it, OS, Python and NumPy versions.
+      render: text
+    validations:
+      required: true

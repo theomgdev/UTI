@@ -1,0 +1,29 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are most useful with a way to check them. Rough is fine; the fields below are only prompts.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How could it be tested?
+      description: What you would measure, what result you expect, and what result would show it is wrong.
+  - type: dropdown
+    id: experiment
+    attributes:
+      label: Closest existing experiment (optional)
+      options:
+        - E1 kernel drift
+        - E2 loops
+        - E3 primacy (7-70)
+        - E4 dream
+        - E5 binary stability
+        - E6 growth
+        - E7 safety
+        - Several / all

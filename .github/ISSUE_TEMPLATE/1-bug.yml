@@ -1,0 +1,19 @@
+name: Something does not run
+description: A script crashes, a test fails, or an install step breaks.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran and the error. Paste the whole traceback.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, Python version, NumPy version"
+    validations:
+      required: true

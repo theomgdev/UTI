@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/theomgdev/UTI/discussions/categories/q-a
+    about: Questions about the paper, the code or a number are answered in Discussions.
+  - name: Share an idea
+    url: https://github.com/theomgdev/UTI/discussions/categories/ideas
+    about: Extensions, new experiments and wild ideas.
+  - name: Post a reproduction
+    url: https://github.com/theomgdev/UTI/discussions
+    about: Ran the experiments? Post your numbers, matching or not.

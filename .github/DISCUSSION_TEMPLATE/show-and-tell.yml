@@ -1,0 +1,12 @@
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you made or found
+      description: A fork, a port, a plot, a run on new hardware, an essay that builds on this. Pictures welcome.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to code or data (optional)

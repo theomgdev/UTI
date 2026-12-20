@@ -1,6 +1,6 @@
 # UTI: Correlation-Seeking Networks, Put to the Test
 
-[Türkçe](README_TR.md) · [Read the paper](PAPER.md) · [Original 2025 whitepaper](archive/UTI-2025-whitepaper.md)
+[Türkçe](README_TR.md) · [Read the paper](PAPER.md) · [Original 2025 whitepaper](archive/UTI-2025-whitepaper.md) · [Discussions](https://github.com/theomgdev/UTI/discussions)
 
 What if every neuron only asked one question, *"who fired with me a moment ago?"*, and wired itself accordingly? No teacher, no backpropagation, no line between training and use. That is the **Unified Theory of Intelligence (UTI)**, a picture of the brain as an anthill, which I first published in August 2025 as a whitepaper full of bold claims and without a single experiment.
 
@@ -62,6 +62,10 @@ archive/               the original 2025 whitepaper, untouched
 ## The vision
 
 The original paper dreamed of a network that learns all the time, from raw bits of any kind, grows when it needs to, and from simple local rules ends up reasoning, creating and maybe even being aware. None of that can be tested with a few hundred units on a laptop, so the paper no longer claims it. I still believe it is worth working towards, and the six principles above are the first steps that survived contact with the data. The questions that need a GPU are listed in section 6 of the paper; pick one up if you like.
+
+## Questions, ideas and reproductions
+
+Ask anything, share an idea, or post your numbers in [Discussions](https://github.com/theomgdev/UTI/discussions). Turkish is welcome too. Bug reports and corrections to the paper go to [issues](https://github.com/theomgdev/UTI/issues); see [CONTRIBUTING.md](CONTRIBUTING.md) for what helps most.
 
 ## Citing
 
