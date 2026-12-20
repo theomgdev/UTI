@@ -23,7 +23,7 @@ export const EXPERIMENTS = [
   <p class="intro">Both networks store the same loop of P random patterns and start from the same cue, with 10% of the bits flipped. Time runs down each picture; each column is one unit. A healthy loop looks like changing texture. Consensus looks like solid stripes.</p>
   <div class="controls">
     ${sel('e1-n', 'Units N', [['100', '100'], ['200', '200'], ['400', '400'], ['800', '800']], '400')}
-    ${ctl('e1-p', 'Loop length P', { min: 2, max: 180, step: 1, value: 8 })}
+    ${ctl('e1-p', 'Loop length P', { min: 2, max: 180, step: 1, value: 12 })}
     ${sel('e1-eps', 'ε of the 2025 rule', [['0.01', '0.01'], ['0.1', '0.1'], ['0.5', '0.5'], ['1', '1'], ['2', '2 (no drift)']], '0.01')}
     <button class="btn ghost small" id="e1-new" type="button">New patterns</button>
   </div>
