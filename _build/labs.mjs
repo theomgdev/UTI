@@ -326,11 +326,12 @@ export function experimentPage(e, i, all) {
     <div class="verdict"><span class="stamp ${e.verdict[0]}">${e.verdict[1]}</span><span class="key">${e.key}</span></div>
   </div>
   <p class="tldr">${e.tldr}</p>
+  <div class="trial-links"><a href="#lab">Try ${e.id} ↓</a><a href="#figure">Figure and Python ↓</a><a href="${a('/paper/')}#${e.anchor}">Paper §${e.sec} →</a></div>
 </div>
-<div class="wrap">
+<div class="wrap" id="lab">
 <noscript><p class="banner">The live labs on this page need JavaScript. The paper\u2019s figure, numbers and code below work without it.</p></noscript>
 ${e.body()}
-<section aria-labelledby="paperfig">
+<section id="figure" aria-labelledby="paperfig">
   <div class="two">
     <figure class="paper-fig"><a href="${a(`/assets/img/figures/${e.fig}.png`)}"><img src="${a(`/assets/img/figures/${e.fig}.png`)}" alt="${e.figcap.replace(/"/g, '&quot;')}" loading="lazy" width="1300" height="480"></a><figcaption>${e.figcap}</figcaption></figure>
     <div>

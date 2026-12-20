@@ -21,7 +21,7 @@ function assetHash() {
     for (const f of readdirSync(d).sort()) {
       const p = join(d, f);
       if (statSync(p).isDirectory()) walk(p);
-      else if (/\.(css|js)$/.test(f)) h.update(f).update(readFileSync(p));
+      else if (/\.(css|js)$/.test(f)) h.update(f).update(readFileSync(p, 'utf8').replace(/\r\n/g, '\n'));
     }
   };
   walk(join(root, 'css'));
@@ -33,7 +33,7 @@ export const VERSION = assetHash();
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 export const a = (p) => `${BASE}${p}`;
 
-const LOGO = `<svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="0" width="5" height="5" fill="currentColor"/><rect x="6.5" y="0" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="0" width="5" height="5" fill="currentColor"/><rect x="0" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="6.5" y="6.5" width="5" height="5" fill="currentColor"/><rect x="13" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="0" y="13" width="5" height="5" fill="currentColor"/><rect x="6.5" y="13" width="5" height="5" fill="currentColor"/><rect x="13" y="13" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/></svg>`;
+export const LOGO = `<svg viewBox="0 0 76 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg>`;
 const SUN = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 0.8v2M8 13.2v2M0.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8a3.2 3.2 0 0 1 0 6.4z" fill="currentColor"/></svg>`;
 const MENU = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5"/></svg>`;
 
@@ -47,7 +47,6 @@ export function layout(p) {
     [a('/paper/'), t.paper, 'paper'],
     [a('/experiments/'), t.exps, 'experiments'],
     [lang === 'tr' ? a('/tr/#atif') : a('/#cite'), t.cite, 'cite'],
-    [t.otherHref, t.other, 'lang'],
     [REPO, 'GitHub', 'gh'],
   ];
   const image = p.image || `${SITE}/og/${p.og || 'default'}.png`;
@@ -62,8 +61,8 @@ export function layout(p) {
 ${p.alternates ? p.alternates.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${h}">`).join('\n') : ''}
 <meta name="author" content="${AUTHOR.name}">
 <meta name="robots" content="${p.robots || 'index, follow, max-image-preview:large'}">
-<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="${p.ogType || 'website'}">
 <meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
 <meta property="og:title" content="${esc(p.ogTitle || p.title)}">
@@ -72,7 +71,7 @@ ${p.alternates ? p.alternates.map(([l, h]) => `<link rel="alternate" hreflang="$
 <meta property="og:image" content="${image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(p.imageAlt || 'Two grids of units replaying a loop: one keeps its pattern, one collapses into a single colour.')}">
+<meta property="og:image:alt" content="${esc(p.imageAlt || p.ogTitle || p.title)}">
 <meta property="og:locale" content="${lang === 'tr' ? 'tr_TR' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.ogTitle || p.title)}">
@@ -82,8 +81,8 @@ ${p.extraMeta || ''}
 <link rel="icon" href="${a('/favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="${a('/favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${a('/apple-touch-icon.png')}">
-<link rel="preload" href="${a('/assets/fonts/source-serif-4-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${a('/assets/fonts/source-serif-4-latin-700-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${a('/assets/fonts/literata-normal-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${a('/assets/fonts/monasans-normal-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${a('/assets/css/site.css')}?v=${VERSION}">
 ${p.katex ? `<link rel="stylesheet" href="${a('/assets/katex/katex.min.css')}">` : ''}
 <script>try{var t=localStorage.getItem('uti-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
@@ -94,10 +93,12 @@ ${(p.jsonld || []).map((j) => `<script type="application/ld+json">${JSON.stringi
 <a class="skip" href="#main">${t.skip}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="${lang === 'tr' ? a('/tr/') : a('/')}">${LOGO}<span>UTI</span><span class="sub">/ ${lang === 'tr' ? 'ikinci baskı' : 'second edition'}</span></a>
+    <a class="brand" href="${AUTHOR.url}${lang === 'tr' ? 'tr/' : ''}">${LOGO}<span>${AUTHOR.name}</span></a>
+    <a class="project" href="${lang === 'tr' ? a('/tr/') : a('/')}">UTI</a>
+    <a class="lang" href="${t.otherHref}" hreflang="${t.otherLang}" lang="${t.otherLang}">${t.other}</a>
     <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="nav" aria-label="${t.menu}">${MENU}</button>
-    <nav class="nav" id="nav" aria-label="Main">
-      ${nav.map(([h, l, k]) => `<a href="${h}"${p.section === k ? ' aria-current="page"' : ''}${k === 'lang' ? ` hreflang="${t.otherLang}" lang="${t.otherLang}"` : ''}${k === 'gh' ? ' rel="noopener"' : ''}>${l}</a>`).join('\n      ')}
+    <nav class="nav" id="nav" aria-label="${lang === 'tr' ? 'Ana menü' : 'Main'}">
+      ${nav.map(([h, l, k]) => `<a href="${h}"${p.section === k ? ' aria-current="page"' : ''}${k === 'gh' ? ' rel="noopener"' : ''}>${l}</a>`).join('\n      ')}
       <button class="icon-btn" data-theme-toggle aria-label="${t.theme}">${SUN}</button>
     </nav>
   </div>
@@ -118,8 +119,9 @@ function footer(lang) {
   return `<footer class="site-footer">
   <div class="wrap">
     <div>
+      <a href="${AUTHOR.url}${tr ? 'tr/' : ''}" class="brand">${LOGO}${AUTHOR.name}</a>
       <p>${tr ? 'Korelasyon Arayan Ağlar, Sınavda. Birleşik Zekâ Teorisi (UTI) ikinci baskı.' : 'Correlation-Seeking Networks, Put to the Test. The Unified Theory of Intelligence (UTI), second edition.'}</p>
-      <p>${tr ? 'Yazan' : 'By'} <a href="${AUTHOR.url}">${AUTHOR.name}</a>. ${tr ? 'Kod ve metin MIT lisanslı.' : 'Code and text under the MIT license.'}</p>
+      <p>${tr ? 'Aralık' : 'December'} 2026 · v2.0.0 · ${tr ? 'Kod ve metin MIT lisanslı.' : 'Code and text under the MIT license.'}</p>
     </div>
     <div>
       <h2>${tr ? 'Oku' : 'Read'}</h2>
@@ -137,6 +139,14 @@ function footer(lang) {
         <li><a href="${REPO}/discussions">${tr ? 'Tartışmalar' : 'Discussions'}</a></li>
         <li><a href="${REPO}/issues">Issues</a></li>
         <li><a href="${a('/cite.bib')}">BibTeX</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>${tr ? 'Araştırmalarım' : 'My research'}</h2>
+      <ul>
+        <li><a href="${AUTHOR.url}EMNS/">EMNS</a></li>
+        <li><a href="${AUTHOR.url}who-put-this-here/">Who Put This Here?</a></li>
+        <li><a href="${AUTHOR.url}${tr ? 'tr/arastirma/' : 'research/'}">${tr ? 'Tümü' : 'All research'} ↗</a></li>
       </ul>
     </div>
   </div>

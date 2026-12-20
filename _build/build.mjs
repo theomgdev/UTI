@@ -82,7 +82,7 @@ write('paper/index.html', layout({
     <h1>${PAPER.title}</h1>
     <h3>${PAPER.subtitle}</h3>
     <div class="paper-meta"><span><a href="${AUTHOR.url}" rel="author">${AUTHOR.name}</a></span><span>Independent research</span><span><time datetime="${PAPER.date}">December 2026</time></span><span>about ${Math.round(words / 230)} min read</span></div>
-    <p class="banner" style="border-color:var(--rule-2);background:var(--card)">The first edition (August 2025) is kept unchanged as <a href="${a('/whitepaper-2025/')}">the 2025 whitepaper</a>. Each result below links to a lab where you can run that experiment in your browser.</p>
+    <p class="banner" style="border-color:var(--rule-2);background:var(--card)">Each result links to a browser experiment. You can also <a href="${a('/#results')}">scan all 11 claims</a> or <a href="${a('/whitepaper-2025/')}">read the original 2025 paper</a>.</p>
     ${paper.html}
   </article>
 </div>`,
@@ -115,18 +115,18 @@ let home = homeBody(EXPERIMENTS);
 if (gpuAnchor) home = home.replaceAll('#6-what-i-could-not-test-and-what-needs-a-gpu', `#${gpuAnchor}`);
 write('index.html', layout({
   path: '/', section: 'home', alternates: [['en', '/'], ['tr', '/tr/'], ['x-default', '/']],
-  title: 'Correlation-Seeking Networks, Put to the Test · The Unified Theory of Intelligence, second edition',
+  title: 'UTI · Neural network memory experiments by Cahit Karahan',
   ogTitle: 'Correlation-seeking networks, put to the test',
-  description: 'What if every neuron only asked "who fired with me a moment ago?" The UTI paper, second edition: every 2025 claim tested on a CPU, kept, fixed or thrown out. Run the experiments in your browser.',
+  description: 'How many patterns can a network replay? Compare my 2025 learning rule with centred Hebb, run seven experiments in your browser and read the second edition of UTI.',
   jsonld: ld(website, articleLD(abstract), repoLD, person),
   body: home, modules: ['/assets/js/labs/hero.js'],
 }));
 let tr = trBody(); if (gpuAnchor) tr = tr.replaceAll('#6-what-i-could-not-test-and-what-needs-a-gpu', `#${gpuAnchor}`);
 write('tr/index.html', layout({
   path: '/tr/', lang: 'tr', section: 'home', alternates: [['en', '/'], ['tr', '/tr/'], ['x-default', '/']], og: 'tr',
-  title: 'Korelasyon Arayan Ağlar, Sınavda · Birleşik Zekâ Teorisi (UTI), ikinci baskı',
+  title: 'UTI · Yapay sinir ağlarında bellek deneyleri · Cahit Karahan',
   ogTitle: 'Korelasyon arayan ağlar, sınavda',
-  description: 'Her nöron sadece "bir an önce benimle kim ateşlendi?" diye sorsa ne olur? UTI ikinci baskı: 2025 iddialarının hepsi CPU\'da test edildi, korundu, düzeltildi ya da atıldı. Deneyleri tarayıcında çalıştır.',
+  description: 'Bir ağ kaç örüntüyü hatırlar? 2025’te önerdiğim kuralı merkezlenmiş Hebb ile karşılaştır, yedi deneyi tarayıcında çalıştır ve Birleşik Zekâ Teorisi’nin ikinci baskısını oku.',
   jsonld: ld({ ...website, '@id': `${SITE}/tr/#website`, inLanguage: 'tr' }, crumbs([['UTI', '/tr/']])),
   body: tr, modules: ['/assets/js/labs/hero.js'],
 }));

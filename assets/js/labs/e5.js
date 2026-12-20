@@ -8,7 +8,7 @@ const colors = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--ochre)', 'var(--in
 let runs = [];
 const chartW = lineChart($('#e5-chart-w'), { height: 250, x: { min: 0, max: 4000, label: 'time step' }, xName: 'step', y: { min: 0.5, max: 1e8, log: true, label: '|W| (Frobenius norm)' }, series: [] });
 function paperRow(c) { return paper.find((r) => r.unit === c.unit && r.rule === c.rule && r.scaling === c.scaling); }
-runner($('#e5-run'), { status: $('#e5-status'), bar: $('#e5-bar') }, async (prog) => {
+runner($('#e5-run'), { status: $('#e5-run-status'), bar: $('#e5-run-bar') }, async (prog) => {
   const cfg = { unit: getUnit(), rule: getRule(), scaling: getBudget() === 'on' };
   const r = await job('e5', 'run', { ...cfg, seed: 300 }, prog);
   const name = `${NAMES[cfg.unit]}, ${NAMES[cfg.rule]}, ${cfg.scaling ? 'budget' : 'no budget'}`;
@@ -28,7 +28,7 @@ const groups = (rows, live) => rows.map((r) => ({ label: label(r), values: [
   { name: 'remembers with input off', color: 'var(--s3)', value: (live ? live.find((q) => q.unit === r.unit && q.rule === r.rule && q.scaling === r.scaling) : r).memory, ref: live ? r.memory : null },
 ] }));
 const chartAll = barChart($('#e5-chart-all'), { height: 300, labelLines: 3, y: { min: -0.1, max: 1.05, label: 'overlap' }, groups: groups(paper), title: 'Paper (3 seeds, Python)' });
-runner($('#e5-runall'), { status: $('#e5-all-status'), bar: $('#e5-all-bar') }, async (prog) => {
+runner($('#e5-runall'), { status: $('#e5-runall-status'), bar: $('#e5-runall-bar') }, async (prog) => {
   const live = await job('e5', 'runAll', { seeds: 1 }, prog);
   chartAll.update({ groups: groups(paper, live), title: 'Your run (bars, 1 seed) against the paper (black ticks)', refName: 'paper' });
 });

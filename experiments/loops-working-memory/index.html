@@ -9,8 +9,8 @@
 
 <meta name="author" content="Cahit Karahan">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
 <meta property="og:title" content="Loops are working memory, and their size is known (UTI E2)">
@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://theomgdev.github.io/UTI/og/e2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Two grids of units replaying a loop: one keeps its pattern, one collapses into a single colour.">
+<meta property="og:image:alt" content="Loops are working memory, and their size is known (UTI E2)">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Loops are working memory, and their size is known (UTI E2)">
@@ -29,9 +29,9 @@
 <link rel="icon" href="/UTI/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/UTI/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/UTI/apple-touch-icon.png">
-<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/UTI/assets/css/site.css?v=2f1f34117b">
+<link rel="preload" href="/UTI/assets/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/UTI/assets/fonts/monasans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/UTI/assets/css/site.css?v=edf5bf05de">
 
 <script>try{var t=localStorage.getItem('uti-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',function(e){__err.push(e.target&&e.target!==window&&(e.target.src||e.target.href)?'load failed: '+(e.target.src||e.target.href):e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__err.push('promise: '+(e.reason&&e.reason.message||e.reason))});addEventListener('load',function(){setTimeout(function(){var d=document.createElement('pre');d.id='debug-errors';d.textContent='errors: '+(__err.length?__err.join('\n'):'none');document.body.prepend(d)},5000)})}</script>
@@ -41,13 +41,14 @@ if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',f
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/UTI/"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="0" width="5" height="5" fill="currentColor"/><rect x="6.5" y="0" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="0" width="5" height="5" fill="currentColor"/><rect x="0" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="6.5" y="6.5" width="5" height="5" fill="currentColor"/><rect x="13" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="0" y="13" width="5" height="5" fill="currentColor"/><rect x="6.5" y="13" width="5" height="5" fill="currentColor"/><rect x="13" y="13" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>UTI</span><span class="sub">/ second edition</span></a>
+    <a class="brand" href="https://theomgdev.github.io/"><svg viewBox="0 0 76 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg><span>Cahit Karahan</span></a>
+    <a class="project" href="/UTI/">UTI</a>
+    <a class="lang" href="/UTI/tr/" hreflang="tr" lang="tr">Türkçe</a>
     <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5"/></svg></button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/UTI/paper/">Paper</a>
       <a href="/UTI/experiments/" aria-current="page">Experiments</a>
       <a href="/UTI/#cite">Cite</a>
-      <a href="/UTI/tr/" hreflang="tr" lang="tr">Türkçe</a>
       <a href="https://github.com/theomgdev/UTI" rel="noopener">GitHub</a>
       <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 0.8v2M8 13.2v2M0.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8a3.2 3.2 0 0 1 0 6.4z" fill="currentColor"/></svg></button>
     </nav>
@@ -64,8 +65,9 @@ if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',f
     <div class="verdict"><span class="stamp holds">Holds</span><span class="key">loops survive up to load 0.26 to 0.28; theory says 0.269</span></div>
   </div>
   <p class="tldr">Remove the drift and a loop is a sequence stored by the temporal Hebbian rule. Theory says it survives until the load P/N reaches about 0.269, and that is where it breaks, at every network size. The claim that the network "thinks until it reaches a conclusion" holds too: the more ambiguous the cue, the longer it takes to settle.</p>
+  <div class="trial-links"><a href="#lab">Try E2 ↓</a><a href="#figure">Figure and Python ↓</a><a href="/UTI/paper/#4-2-loops-are-working-memory-and-their-size-is-known-e2">Paper §4.2 →</a></div>
 </div>
-<div class="wrap">
+<div class="wrap" id="lab">
 <noscript><p class="banner">The live labs on this page need JavaScript. The paper’s figure, numbers and code below work without it.</p></noscript>
 
 <section class="lab" aria-labelledby="e2b">
@@ -108,7 +110,7 @@ if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',f
   </div>
   <p class="honest">Honest caveats, from the paper: this is known physics from 1986 to 1998, so it is a confirmation, and the credit for the mechanism goes to those papers. A loop replays what was learned; it does not by itself hold new information, such as a phone number you just heard.</p>
 </section>
-<section aria-labelledby="paperfig">
+<section id="figure" aria-labelledby="paperfig">
   <div class="two">
     <figure class="paper-fig"><a href="/UTI/assets/img/figures/e2_loops.png"><img src="/UTI/assets/img/figures/e2_loops.png" alt="Figure 2 of the paper. Left: overlap after 60 steps of free replay versus load. All three sizes break between 0.26 and 0.28, on top of the theoretical 0.269 (dotted). Right: fixed-point memories at N = 1,000. The more corrupted the cue, the longer the network takes to settle." loading="lazy" width="1300" height="480"></a><figcaption>Figure 2 of the paper. Left: overlap after 60 steps of free replay versus load. All three sizes break between 0.26 and 0.28, on top of the theoretical 0.269 (dotted). Right: fixed-point memories at N = 1,000. The more corrupted the cue, the longer the network takes to settle.</figcaption></figure>
     <div>
@@ -130,8 +132,9 @@ cd experiments && python e2_loops.py</code></pre><button class="copy" type="butt
 <footer class="site-footer">
   <div class="wrap">
     <div>
+      <a href="https://theomgdev.github.io/" class="brand"><svg viewBox="0 0 76 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg>Cahit Karahan</a>
       <p>Correlation-Seeking Networks, Put to the Test. The Unified Theory of Intelligence (UTI), second edition.</p>
-      <p>By <a href="https://theomgdev.github.io/">Cahit Karahan</a>. Code and text under the MIT license.</p>
+      <p>December 2026 · v2.0.0 · Code and text under the MIT license.</p>
     </div>
     <div>
       <h2>Read</h2>
@@ -151,9 +154,17 @@ cd experiments && python e2_loops.py</code></pre><button class="copy" type="butt
         <li><a href="/UTI/cite.bib">BibTeX</a></li>
       </ul>
     </div>
+    <div>
+      <h2>My research</h2>
+      <ul>
+        <li><a href="https://theomgdev.github.io/EMNS/">EMNS</a></li>
+        <li><a href="https://theomgdev.github.io/who-put-this-here/">Who Put This Here?</a></li>
+        <li><a href="https://theomgdev.github.io/research/">All research ↗</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
-<script src="/UTI/assets/js/site.js?v=2f1f34117b" defer></script>
-<script type="module" src="/UTI/assets/js/labs/e2.js?v=2f1f34117b"></script>
+<script src="/UTI/assets/js/site.js?v=edf5bf05de" defer></script>
+<script type="module" src="/UTI/assets/js/labs/e2.js?v=edf5bf05de"></script>
 </body>
 </html>

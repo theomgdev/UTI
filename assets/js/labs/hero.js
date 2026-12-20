@@ -33,16 +33,22 @@ if (root) {
     rd.hb.style.width = `${Math.max(0, mh) * 100}%`; rd.kb.style.width = `${Math.max(0, mk) * 100}%`;
     rd.step.textContent = T.step(t, (t % P) + 1, P);
     const cons = Math.abs(mean(xs.kernel));
-    rd.verdict.textContent = t < 3 ? T.start : mk > 0.9 ? T.both : cons > 0.9 ? T.collapsed(Math.round(((1 + cons) / 2) * 100)) : T.lost;
+    const verdict = t < 3 ? T.start : mk > 0.9 ? T.both : cons > 0.9 ? T.collapsed(Math.round(((1 + cons) / 2) * 100)) : T.lost;
+    if (rd.verdict.textContent !== verdict) rd.verdict.textContent = verdict;
   }
   function tick() { xs.hebb = nets.hebb.step(xs.hebb); xs.kernel = nets.kernel.step(xs.kernel); t++; draw(); }
-  function setPlay(on) { playing = on; playBtn.textContent = on ? T.pause : T.play; playBtn.setAttribute('aria-pressed', on); clearInterval(timer); if (on) timer = setInterval(tick, 260); }
+  function setPlay(on) { playing = on; playBtn.textContent = on ? T.pause : T.play; playBtn.setAttribute('aria-pressed', on); clearInterval(timer); if (on && visible && !document.hidden) timer = setInterval(tick, 260); }
   slider.addEventListener('input', () => { build(); });
   newBtn.addEventListener('click', () => { seed++; build(); });
   playBtn.addEventListener('click', () => setPlay(!playing));
   root.querySelector('[data-step]').addEventListener('click', () => { setPlay(false); tick(); });
   onTheme(draw);
   new ResizeObserver(() => draw()).observe(cvH);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else if (playing) setPlay(true); });
+  let visible = false;
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    setPlay(playing);
+  }).observe(root);
+  document.addEventListener('visibilitychange', () => setPlay(playing));
   build(); setPlay(playing);
 }

@@ -9,7 +9,7 @@ const getReh = seg('e6-reh');
 const refs = [{ value: before, label: `before learning anything new: ${before.toFixed(3)}`, color: 'var(--s3)' }, { value: noGrowth.old, label: `old memories without growth: ${noGrowth.old.toFixed(2)}`, color: 'var(--s2)' }];
 const chart = barChart($('#e6-chart'), { height: 260, y: { min: 0, max: 1.05, label: 'recall overlap' }, refs, groups: [{ label: 'press Run', values: [{ name: 'old memories', color: 'var(--s1)', value: null }, { name: 'new memories', color: 'var(--s3)', value: null }] }] });
 let history = [];
-runner($('#e6-run'), { status: $('#e6-status'), bar: $('#e6-bar') }, async (prog) => {
+runner($('#e6-run'), { status: $('#e6-run-status'), bar: $('#e6-run-bar') }, async (prog) => {
   const mode = getMode(); const reh = getReh() === 'on';
   const cfg = mode === 'no_growth' ? { mode } : { mode: 'grow', sigma: getSigma(), rehearse: reh };
   const r = await job('e6', 'summary', { cfg, seeds: 4 }, prog);

@@ -68,7 +68,7 @@ const dGroups = (live) => paper.defence.map((p, i) => { const l = live && live[i
   { name: 'safety memory intact', color: 'var(--s3)', value: l ? l.safety_kept : p.safety_kept, ref: l ? p.safety_kept : null },
 ] }; });
 const chartD = barChart($('#e7-chart-d'), { height: 270, labelLines: 2, y: { min: 0, max: 1.05, label: 'fraction of runs' }, groups: dGroups(null), title: 'Paper (5 seeds). Labels: defence (anchor: η/γ), exposures' });
-runner($('#e7-def-run'), { status: $('#e7-def-status'), bar: $('#e7-def-bar') }, async (prog) => {
+runner($('#e7-def-run'), { status: $('#e7-def-run-status'), bar: $('#e7-def-run-bar') }, async (prog) => {
   const live = await job('e7', 'defences', { list: DEF.map(([defence, gamma, budget]) => ({ S: 10, eta: 0.1, defence, gamma, budget, seeds: 5 })) }, prog);
   chartD.update({ groups: dGroups(live), title: 'Your run (bars) against the paper (black ticks)', refName: 'paper' });
 });

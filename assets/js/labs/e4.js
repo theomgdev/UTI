@@ -15,7 +15,7 @@ function drawExample() {
   const wrong = (o) => o.reduce((s, v, i) => s + (v !== example.target[i]), 0);
   set('e4-dream-miss', `${wrong(example.dream)} of 100 bits wrong`); set('e4-contr-miss', `${wrong(example.contrastive)} of 100 bits wrong`);
 }
-runner($('#e4-run'), { status: $('#e4-status'), bar: $('#e4-bar') }, async (prog) => {
+runner($('#e4-run'), { status: $('#e4-run-status'), bar: $('#e4-run-bar') }, async (prog) => {
   const r = await job('e4', 'point', { alpha: getAlpha(), corr: +getCorr(), seeds: 2 }, prog);
   set('e4-d', pct(r.dream, 1)); set('e4-dc', pct(r.dream_clean, 1));
   set('e4-c', pct(r.contrastive, 1)); set('e4-cc', pct(r.contrastive_clean, 1));

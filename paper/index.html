@@ -9,8 +9,8 @@
 
 <meta name="author" content="Cahit Karahan">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
 <meta property="og:title" content="Correlation-Seeking Networks, Put to the Test (paper)">
@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://theomgdev.github.io/UTI/og/paper.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Two grids of units replaying a loop: one keeps its pattern, one collapses into a single colour.">
+<meta property="og:image:alt" content="Correlation-Seeking Networks, Put to the Test (paper)">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Correlation-Seeking Networks, Put to the Test (paper)">
@@ -94,9 +94,9 @@
 <link rel="icon" href="/UTI/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/UTI/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/UTI/apple-touch-icon.png">
-<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/UTI/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/UTI/assets/css/site.css?v=2f1f34117b">
+<link rel="preload" href="/UTI/assets/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/UTI/assets/fonts/monasans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/UTI/assets/css/site.css?v=edf5bf05de">
 <link rel="stylesheet" href="/UTI/assets/katex/katex.min.css">
 <script>try{var t=localStorage.getItem('uti-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',function(e){__err.push(e.target&&e.target!==window&&(e.target.src||e.target.href)?'load failed: '+(e.target.src||e.target.href):e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__err.push('promise: '+(e.reason&&e.reason.message||e.reason))});addEventListener('load',function(){setTimeout(function(){var d=document.createElement('pre');d.id='debug-errors';d.textContent='errors: '+(__err.length?__err.join('\n'):'none');document.body.prepend(d)},5000)})}</script>
@@ -106,13 +106,14 @@ if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',f
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/UTI/"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="0" width="5" height="5" fill="currentColor"/><rect x="6.5" y="0" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="0" width="5" height="5" fill="currentColor"/><rect x="0" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="6.5" y="6.5" width="5" height="5" fill="currentColor"/><rect x="13" y="6.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="0" y="13" width="5" height="5" fill="currentColor"/><rect x="6.5" y="13" width="5" height="5" fill="currentColor"/><rect x="13" y="13" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>UTI</span><span class="sub">/ second edition</span></a>
+    <a class="brand" href="https://theomgdev.github.io/"><svg viewBox="0 0 76 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg><span>Cahit Karahan</span></a>
+    <a class="project" href="/UTI/">UTI</a>
+    <a class="lang" href="/UTI/tr/" hreflang="tr" lang="tr">Türkçe</a>
     <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5"/></svg></button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/UTI/paper/" aria-current="page">Paper</a>
       <a href="/UTI/experiments/">Experiments</a>
       <a href="/UTI/#cite">Cite</a>
-      <a href="/UTI/tr/" hreflang="tr" lang="tr">Türkçe</a>
       <a href="https://github.com/theomgdev/UTI" rel="noopener">GitHub</a>
       <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 0.8v2M8 13.2v2M0.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8a3.2 3.2 0 0 1 0 6.4z" fill="currentColor"/></svg></button>
     </nav>
@@ -137,7 +138,7 @@ if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',f
     <h1>Correlation-Seeking Networks, Put to the Test</h1>
     <h3>A second look at the Unified Theory of Intelligence</h3>
     <div class="paper-meta"><span><a href="https://theomgdev.github.io/" rel="author">Cahit Karahan</a></span><span>Independent research</span><span><time datetime="2026-12-20">December 2026</time></span><span>about 34 min read</span></div>
-    <p class="banner" style="border-color:var(--rule-2);background:var(--card)">The first edition (August 2025) is kept unchanged as <a href="/UTI/whitepaper-2025/">the 2025 whitepaper</a>. Each result below links to a lab where you can run that experiment in your browser.</p>
+    <p class="banner" style="border-color:var(--rule-2);background:var(--card)">Each result links to a browser experiment. You can also <a href="/UTI/#results">scan all 11 claims</a> or <a href="/UTI/whitepaper-2025/">read the original 2025 paper</a>.</p>
     <hr>
 <h2 id="abstract">Abstract <a class="anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p>In August 2025 I published a whitepaper called the <em>Unified Theory of Intelligence</em> (UTI). Its picture was simple and, I still think, beautiful: every neuron looks back one time step, asks &quot;who fired with me?&quot;, and strengthens its links to them. No teacher, no backpropagation, no separate training phase. From that one local habit, the paper promised memory, reasoning, lifelong learning, effortless growth and, eventually, general intelligence. It did not contain a single experiment.</p>
@@ -729,8 +730,9 @@ python -m pytest -q   # checks the algebra of Appendix A and the basic recall
 <footer class="site-footer">
   <div class="wrap">
     <div>
+      <a href="https://theomgdev.github.io/" class="brand"><svg viewBox="0 0 76 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg>Cahit Karahan</a>
       <p>Correlation-Seeking Networks, Put to the Test. The Unified Theory of Intelligence (UTI), second edition.</p>
-      <p>By <a href="https://theomgdev.github.io/">Cahit Karahan</a>. Code and text under the MIT license.</p>
+      <p>December 2026 · v2.0.0 · Code and text under the MIT license.</p>
     </div>
     <div>
       <h2>Read</h2>
@@ -750,9 +752,17 @@ python -m pytest -q   # checks the algebra of Appendix A and the basic recall
         <li><a href="/UTI/cite.bib">BibTeX</a></li>
       </ul>
     </div>
+    <div>
+      <h2>My research</h2>
+      <ul>
+        <li><a href="https://theomgdev.github.io/EMNS/">EMNS</a></li>
+        <li><a href="https://theomgdev.github.io/who-put-this-here/">Who Put This Here?</a></li>
+        <li><a href="https://theomgdev.github.io/research/">All research ↗</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
-<script src="/UTI/assets/js/site.js?v=2f1f34117b" defer></script>
+<script src="/UTI/assets/js/site.js?v=edf5bf05de" defer></script>
 
 </body>
 </html>

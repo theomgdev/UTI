@@ -1,3 +1,4 @@
+import { introduction } from './loops.mjs';
 import { a, REPO, SITE } from './layout.mjs';
 
 export const BIBTEX = `@misc{karahan2026uti,
@@ -78,10 +79,29 @@ export const OPEN_QUESTIONS = [
   ['Does working memory for new information emerge from continuous learning?', 'Present a novel pattern once and test recall after delays: a digit span for networks.'],
 ];
 
+function preview(tr) {
+  return `<section id="try">
+  <div class="wrap trial">
+    <div>
+      <p class="kicker">${tr ? 'İlk deney' : 'First experiment'} / E1</p>
+      <h2>${tr ? 'Döngü nerede kopuyor?' : 'When does the loop break?'}</h2>
+      <p>${tr ? 'İki ağa da aynı diziyi öğrettim. İpucunun %10’unu değiştirip gerisini tamamlamalarını istedim. Benim kuralımda küçük bir kayma birikiyor. Bir süre sonra neredeyse bütün birimler aynı cevabı veriyor.' : 'I taught two networks the same sequence and flipped 10% of the first pattern. Could they fill in the rest? My rule adds a small bias at every step. Eventually almost every unit gives the same answer.'}</p>
+      <p>${tr ? 'Bu küçük denemede her kare bir birim. Döngü uzunluğunu önce 3’e indir, sonra 12’ye çıkar. Sağdaki ağa ne oluyor?' : 'In this smaller test each square is one unit. Set the loop length to 3, then raise it to 12. Watch the network on the right.'}</p>
+      <details><summary>${tr ? '9 ve 195’i nasıl ölçtüm?' : 'How did I measure 9 and 195?'}</summary>
+        <p>${tr ? 'İlk deneyde (E1) ağın en az 0,9 örtüşmeyle tekrarlayabildiği en uzun döngüyü aradım. Yukarıdaki çizim ε = 0,01 için kaydedilmiş sonuçları gösteriyor. Buradaki canlı deneme ise 256 birimle tek bir döngüyü oynatıyor.' : 'In E1 I looked for the longest loop the network could replay with an overlap of at least 0.9. The drawing above shows the recorded results at ε = 0.01. The live test here runs one loop with 256 units.'}</p>
+      </details>
+      <div class="trial-links"><a href="${a('/experiments/learning-rule-drift/')}">${tr ? 'E1’in tamamı (EN)' : 'Full experiment'} →</a><a href="#results">${tr ? '11 iddia ve sonuçları' : 'All 11 claims'} ↓</a></div>
+    </div>
+    ${demoHTML(tr)}
+    <noscript><style>.demo{display:none}</style><p>${tr ? 'Canlı deneme için JavaScript gerekiyor.' : 'The live test needs JavaScript.'} <a href="${a('/paper/')}">${tr ? 'Makale (EN)' : 'Read the results'}</a></p></noscript>
+  </div>
+</section>`;
+}
+
 export function demoHTML(tr = false) {
   const t = tr
     ? { h: 'Aynı döngü, iki kural', sub: 'canlı · 256 birim', hebb: 'merkezlenmiş Hebb', kern: '2025 kuralı (ε = 0.01)', p: 'Döngü uzunluğu P', play: 'Duraklat', step: 'Bir adım', nw: 'Yeni döngü', note: 'İki ağ aynı P rastgele örüntüden oluşan döngüyü saklıyor ve %10\'u bozulmuş aynı ipucundan başlıyor. Her kare bir birim. P\'yi 6\'nın üstüne çıkar ve sağdakini izle.' }
-    : { h: 'The same loop, two rules', sub: 'live · 256 units', hebb: 'centred Hebb', kern: '2025 rule (ε = 0.01)', p: 'Loop length P', play: 'Pause', step: 'One step', nw: 'New loop', note: 'Both networks store the same loop of P random patterns and start from the same cue with 10% of it flipped. Each square is one unit. Push P past 6 and watch the one on the right.' };
+    : { h: 'The same loop, two rules', sub: 'live · 256 units', hebb: 'centred Hebb', kern: '2025 rule (ε = 0.01)', p: 'Loop length P', play: 'Pause', step: 'One step', nw: 'New loop' };
   return `<div class="demo" id="hero-demo" lang="${tr ? 'tr' : 'en'}">
   <div class="demo-head"><h2>${t.h}</h2><span class="label">${t.sub}</span></div>
   <div class="demo-pair">
@@ -94,35 +114,15 @@ export function demoHTML(tr = false) {
     <label class="ctl" style="flex:1"><span>${t.p} <output for="hero-p"></output></span><input type="range" id="hero-p" min="1" max="40" step="1" value="12"></label>
     <div class="btn-row"><button class="btn small" data-play type="button" aria-pressed="true">${t.play}</button><button class="btn ghost small" data-step type="button">${t.step}</button><button class="btn ghost small" data-new type="button">${t.nw}</button></div>
   </div>
-  <p class="note">${t.note}</p>
+
 </div>`;
 }
 
 export function homeBody(exps) {
   const byslug = Object.fromEntries(exps.map((e) => [e.slug, e]));
   return `
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <p class="kicker">Unified Theory of Intelligence · second edition</p>
-      <h1>Correlation-seeking networks, put to the test</h1>
-      <p class="lede">What if every neuron only asked one question, <em>“who fired with me a moment ago?”</em>, and wired itself accordingly? In 2025 I published that idea with bold claims and not a single experiment. This edition tests every claim on a CPU, compares it with forty years of theory, and keeps, fixes or throws it out.</p>
-      <p class="byline">Cahit Karahan · Independent research · December 2026 · v2.0.0</p>
-      <div class="btn-row">
-        <a class="btn" href="${a('/paper/')}">Read the paper</a>
-        <a class="btn ghost" href="${a('/experiments/')}">Run the experiments</a>
-        <a class="btn ghost" href="${a('/paper/uti-second-edition.pdf')}">PDF</a>
-        <a class="btn ghost" href="${REPO}">Code</a>
-      </div>
-      <div class="hero-facts">
-        <div><b>11</b><span>claims tested</span></div>
-        <div><b>7</b><span>experiments, ~3 min on a CPU</span></div>
-        <div><b>50</b><span>references, each checked</span></div>
-      </div>
-    </div>
-    ${demoHTML(false)}
-  </div>
-</section>
+${introduction(false)}
+${preview(false)}
 
 <section id="idea">
   <div class="wrap">
@@ -145,7 +145,7 @@ export function homeBody(exps) {
 
 <section id="results">
   <div class="wrap">
-    <div class="section-head"><span class="label">Results</span><div><h2>What held, what broke</h2><p>Table 1 of the paper. Every row links to a page where you can run the experiment in your browser, with the paper\u2019s numbers beside yours.</p></div></div>
+    <div class="section-head"><span class="label">Results</span><div><h2>What held, what broke</h2><p>Table 1 of the paper. Choose an experiment to compare your own run with mine. The final row explains what I withdrew and why.</p></div></div>
     <div class="table-scroll">
     <table class="ledger">
       <thead><tr><th>#</th><th>2025 claim</th><th>Verdict</th><th>Key number</th><th></th></tr></thead>
@@ -159,7 +159,7 @@ export function homeBody(exps) {
 
 <section id="theory">
   <div class="wrap">
-    <div class="section-head"><span class="label">The revised theory</span><div><h2>Six principles that survived</h2><p>Each keeps an idea of the original and states it in the form that survived the data. What they share: every one adds a small piece of regulation to the anthill. Ants, it turns out, also need rules about how much, when and from whom.</p></div></div>
+    <div class="section-head"><span class="label">The revised theory</span><div><h2>Six principles that survived</h2><p>The experiments changed how I think about what a neuron should learn, when it should learn and how much it should change.</p></div></div>
     <ol class="principles">
       ${PRINCIPLES.map(([h, p, slug, id], i) => `<li><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${h}</h3><p>${p}</p><a href="${a(`/experiments/${slug}/`)}">Evidence: ${id}, ${byslug[slug].short.toLowerCase()} →</a></li>`).join('\n      ')}
     </ol>
@@ -211,30 +211,10 @@ python -m pytest -q     # checks the algebra and the basics</code></pre><button 
 
 export function trBody() {
   return `
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <p class="kicker">Birleşik Zekâ Teorisi · ikinci baskı</p>
-      <h1>Korelasyon arayan ağlar, sınavda</h1>
-      <p class="lede">Her nöron tek bir soru sorsa, <em>“bir an önce benimle kim ateşlendi?”</em>, ve bağlantılarını buna göre kursa ne olur? Bu fikri 2025'te iddialı ama tek bir deney bile içermeyen bir whitepaper olarak yayınladım. Bu baskıda her iddia CPU'da test edildi, kırk yıllık teoriyle karşılaştırıldı ve sonra ya korundu, ya düzeltildi, ya da atıldı.</p>
-      <p class="byline">Cahit Karahan · Bağımsız araştırma · Aralık 2026 · v2.0.0</p>
-      <div class="btn-row">
-        <a class="btn" href="${a('/paper/')}" hreflang="en">Makaleyi oku (İngilizce)</a>
-        <a class="btn ghost" href="${a('/experiments/')}" hreflang="en">Deneyleri çalıştır</a>
-        <a class="btn ghost" href="${a('/paper/uti-second-edition.pdf')}" hreflang="en">PDF</a>
-        <a class="btn ghost" href="${REPO}/blob/main/README_TR.md">GitHub</a>
-      </div>
-      <div class="hero-facts">
-        <div><b>11</b><span>iddia test edildi</span></div>
-        <div><b>7</b><span>deney, CPU'da ~3 dk</span></div>
-        <div><b>50</b><span>kaynak, tek tek kontrol edildi</span></div>
-      </div>
-    </div>
-    ${demoHTML(true)}
-  </div>
-</section>
+${introduction(true)}
+${preview(true)}
 
-<section>
+<section id="idea">
   <div class="wrap">
     <div class="section-head"><span class="label">Fikir</span><div><h2>Nöronlardan bir karınca yuvası</h2><p>Hiçbir karıncanın yuvanın planı yok, ama yuva yine de inşa ediliyor. UTI beynin de böyle çalışabileceğini söylüyor.</p></div></div>
     <div class="two">
@@ -252,9 +232,9 @@ export function trBody() {
   </div>
 </section>
 
-<section>
+<section id="results">
   <div class="wrap">
-    <div class="section-head"><span class="label">Sonuçlar</span><div><h2>Ne tuttu, ne çöktü</h2><p>Makaledeki Tablo 1. Her satır, deneyi tarayıcında çalıştırabileceğin, makalenin sayılarıyla seninkilerin yan yana durduğu bir sayfaya gidiyor (sayfalar İngilizce).</p></div></div>
+    <div class="section-head"><span class="label">Sonuçlar</span><div><h2>Ne tuttu, ne çöktü</h2><p>Makaledeki Tablo 1. Bir deney seçip kendi sonuçlarını benimkilerle karşılaştırabilirsin. Deneyler İngilizce. Son satırda geri çektiğim iddiaları açıklıyorum.</p></div></div>
     <div class="table-scroll">
     <table class="ledger">
       <thead><tr><th>#</th><th>2025 iddiası</th><th>Sonuç</th><th>Kilit sayı</th><th></th></tr></thead>
@@ -266,16 +246,16 @@ export function trBody() {
   </div>
 </section>
 
-<section>
+<section id="theory">
   <div class="wrap">
-    <div class="section-head"><span class="label">Yeni teori</span><div><h2>Ayakta kalan altı ilke</h2><p>Her biri orijinaldeki bir fikri tutuyor ve onu veriden sağ çıktığı haliyle söylüyor. Ortak noktaları: her biri karınca yuvasına küçük bir düzenleme ekliyor. Meğer karıncaların da ne kadar, ne zaman ve kimden sorusuna kuralı lazımmış.</p></div></div>
+    <div class="section-head"><span class="label">Yeni teori</span><div><h2>Ayakta kalan altı ilke</h2><p>Bu deneyler bir nöronun neyi, ne zaman öğreneceği ve ne kadar değişeceği konusundaki fikirlerimi değiştirdi.</p></div></div>
     <ol class="principles">
       ${PRINCIPLES_TR.map(([h, p], i) => `<li><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${h}</h3><p>${p}</p><a href="${a(`/experiments/${PRINCIPLES[i][2]}/`)}" hreflang="en">Kanıt: ${PRINCIPLES[i][3]} →</a></li>`).join('\n      ')}
     </ol>
   </div>
 </section>
 
-<section>
+<section id="run">
   <div class="wrap">
     <div class="section-head"><span class="label">Tekrar üret</span><div><h2>Kendin çalıştır</h2><p>Her şey NumPy ile CPU'da, yaklaşık üç dakikada çalışıyor. Her betik tohumunu sabitliyor, makaledeki her sayı bir betiğe ve bir JSON dosyasına bağlı.</p></div></div>
     <div class="two">
@@ -306,11 +286,11 @@ export function experimentsIndexBody(exps) {
   <nav class="crumbs" aria-label="Breadcrumb"><a href="${a('/')}">UTI</a> / Experiments</nav>
   <p class="kicker">Browser labs</p>
   <h1>Seven experiments you can run here</h1>
-  <p class="tldr">Each claim of the 2025 paper became a question a CPU can answer. Each page below runs that experiment in your browser, ported line by line from the Python scripts, and draws the paper\u2019s numbers next to yours. Change the knobs; break things; see where the theory holds.</p>
+  <p class="tldr">Start with E1 to see why my learning rule lost its memories. Try E6 to see what adding neurons costs. Each lab runs locally and lets you compare what you see with the published figures.</p>
 </div>
 <div class="wrap">
   <ul class="exp-list">
-    ${exps.map((e) => `<li><a href="${a(`/experiments/${e.slug}/`)}"><span class="id">${e.id}</span><div><h3>${e.title}</h3><p>${e.description}</p></div><div class="stampcell"><span class="stamp ${e.verdict[0]}">${e.verdict[1]}</span></div><div class="key">${e.key}</div></a></li>`).join('\n    ')}
+    ${exps.map((e) => `<li><a href="${a(`/experiments/${e.slug}/`)}"><span class="id">${e.id}</span><div><h2>${e.title}</h2><p>${e.description}</p></div><div class="stampcell"><span class="stamp ${e.verdict[0]}">${e.verdict[1]}</span></div><div class="key">${e.key}</div></a></li>`).join('\n    ')}
   </ul>
   <p class="honest" style="margin-top:2rem">The numbering follows the scripts in the repository (E1 to E7); the order follows the paper (§4.1 to §4.7). Everything runs locally; nothing is sent anywhere.</p>
 </div>`;
