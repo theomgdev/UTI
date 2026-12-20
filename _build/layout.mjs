@@ -9,7 +9,26 @@ export const PAPER = {
   date: '2026-12-20', version: '2.0.0', modified: '2026-12-20',
   keywords: ['Hebbian learning', 'recurrent neural networks', 'associative memory', 'sequence memory', 'continual learning', 'synaptic scaling', 'contrastive Hebbian learning', 'AI safety', 'data poisoning', 'Unified Theory of Intelligence'],
 };
-export const VERSION = '20261220';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+// Cache-busting version: a hash of every CSS and JS file the pages load.
+function assetHash() {
+  const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
+  const h = createHash('sha256');
+  const walk = (d) => {
+    for (const f of readdirSync(d).sort()) {
+      const p = join(d, f);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (/\.(css|js)$/.test(f)) h.update(f).update(readFileSync(p));
+    }
+  };
+  walk(join(root, 'css'));
+  walk(join(root, 'js'));
+  return h.digest('hex').slice(0, 10);
+}
+export const VERSION = assetHash();
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 export const a = (p) => `${BASE}${p}`;
