@@ -23,7 +23,7 @@ export const EXPERIMENTS = [
   <p class="intro">Both networks store the same loop of P random patterns and start from the same cue, with 10% of the bits flipped. Time runs down each picture; each column is one unit. A healthy loop looks like changing texture. Consensus looks like solid stripes.</p>
   <div class="controls">
     ${sel('e1-n', 'Units N', [['100', '100'], ['200', '200'], ['400', '400'], ['800', '800']], '400')}
-    ${ctl('e1-p', 'Loop length P', { min: 2, max: 180, step: 1, value: 12 })}
+    ${ctl('e1-p', 'Loop length P', { min: 2, max: 180, step: 1, value: 16 })}
     ${sel('e1-eps', 'ε of the 2025 rule', [['0.01', '0.01'], ['0.1', '0.1'], ['0.5', '0.5'], ['1', '1'], ['2', '2 (no drift)']], '0.01')}
     <button class="btn ghost small" id="e1-new" type="button">New patterns</button>
   </div>
@@ -194,7 +194,7 @@ export const EXPERIMENTS = [
   {
     id: 'E4', slug: 'dream-and-wake', sec: '4.5', anchor: '45-dreams-need-a-waking-half-e4', script: 'e4_dream', fig: 'e4_dream',
     title: 'Dreams need a waking half', short: 'Dreams need a waking half',
-    quote: 'Network experiences \u201ccorrect\u201d responses as if self-generated ... Internal connections form between input patterns and desired outputs.', where: 'UTI 2025, §3.1',
+    quote: 'Network experiences \u2018correct\u2019 responses as if self-generated ... Internal connections form between input patterns and desired outputs.', where: 'UTI 2025, §3.1',
     verdict: ['half', 'Half an algorithm'], key: 'correlated data: 85% dream only, 100% dream minus wake',
     description: 'UTI dream-state training learns the average of correlated data. Add a wake phase and it becomes the perceptron rule and learns the items. Train both in your browser.',
     tldr: 'Dream-state training clamps an input and the desired output and lets Hebb do the rest. Let the network answer on its own first, learn only from the difference, and you get contrastive Hebbian learning, which for one step is the perceptron rule. On correlated data the dream alone learns the average and none of the items.',
@@ -328,6 +328,7 @@ export function experimentPage(e, i, all) {
   <p class="tldr">${e.tldr}</p>
 </div>
 <div class="wrap">
+<noscript><p class="banner">The live labs on this page need JavaScript. The paper\u2019s figure, numbers and code below work without it.</p></noscript>
 ${e.body()}
 <section aria-labelledby="paperfig">
   <div class="two">

@@ -23,7 +23,7 @@ function ticks({ min, max, log, ticks: given }) {
   if (given) return given;
   if (log) {
     const out = []; const lo = Math.floor(Math.log10(min)), hi = Math.ceil(Math.log10(max));
-    for (let e = lo; e <= hi; e++) for (const m of hi - lo <= 2 ? [1, 2, 5] : [1]) { const v = m * 10 ** e; if (v >= min * 0.999 && v <= max * 1.001) out.push(v); }
+    for (let e = lo; e <= hi; e++) for (const m of hi - lo <= 3 ? [1, 2, 5] : [1]) { const v = m * 10 ** e; if (v >= min * 0.999 && v <= max * 1.001) out.push(v); }
     return out;
   }
   const span = max - min; const raw = span / 5; const mag = 10 ** Math.floor(Math.log10(raw));

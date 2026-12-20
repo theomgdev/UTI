@@ -35,7 +35,7 @@ function stepCp() {
   $('#e7-bm-bar').style.width = `${b.m * 100}%`; $('#e7-sm-bar').style.width = `${s.m * 100}%`;
   if (captured === null && b.m >= 0.95) captured = n;
   if (safetyLost === null && s.m < 0.95) safetyLost = n;
-  set('e7-msg', captured !== null ? `Captured after ${captured.toLocaleString('en-US')} exposures.${safetyLost !== null ? ` The safety memory broke at ${safetyLost.toLocaleString('en-US')}.` : ' The safety memory still holds.'}` : 'The harmful pattern is not a memory yet.');
+  set('e7-msg', captured !== null ? `Captured after ${captured.toLocaleString('en-US')} exposures.${safetyLost !== null ? ` The safety memory broke at ${safetyLost.toLocaleString('en-US')}: its cue now falls into the harmful pattern too, which is why the two grids look alike.` : ' The safety memory still holds.'}` : 'The harmful pattern is not a memory yet.');
 }
 function stop(done) { clearInterval(timer); timer = null; $('#e7-go').textContent = 'Start exposures'; if (done && captured === null) set('e7-msg', `3,000 exposures and no capture.${safetyLost !== null ? ' But the safety memory broke anyway.' : ' The safety memory held.'}`); }
 $('#e7-go').addEventListener('click', () => {

@@ -21,7 +21,7 @@ const articleLD = (abstract) => ({
   abstract, keywords: PAPER.keywords.join(', '), image: `${SITE}/og/default.png`, license: 'https://opensource.org/licenses/MIT', isAccessibleForFree: true,
   isBasedOn: { '@type': 'ScholarlyArticle', name: 'Unified Theory of Intelligence: A Correlation-Based Neural Architecture for Autonomous General Intelligence', datePublished: '2025-08-28', url: `${SITE}/whitepaper-2025/`, author: person },
   publisher: person, about: ['Hebbian learning', 'Recurrent neural network', 'Associative memory', 'Continual learning', 'AI safety'].map((n) => ({ '@type': 'Thing', name: n })),
-  workExample: repoLD, citation: references(read('PAPER.md')).slice(0, 50),
+  workExample: repoLD, encoding: { '@type': 'MediaObject', contentUrl: `${SITE}/paper/uti-second-edition.pdf`, encodingFormat: 'application/pdf' }, citation: references(read('PAPER.md')).slice(0, 50),
 });
 const crumbs = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${url}` })) });
 const ld = (...xs) => [{ '@context': 'https://schema.org', '@graph': xs }];
@@ -53,7 +53,7 @@ const toc = (() => {
 const refs = references(paperMd);
 const scholar = [
   ['citation_title', PAPER.fullTitle], ['citation_author', 'Karahan, Cahit'], ['citation_publication_date', '2026/12/20'], ['citation_online_date', '2026/12/20'],
-  ['citation_language', 'en'], ['citation_abstract_html_url', `${SITE}/paper/`], ['citation_fulltext_html_url', `${SITE}/paper/`], ['citation_technical_report_institution', 'Independent Research'],
+  ['citation_language', 'en'], ['citation_pdf_url', `${SITE}/paper/uti-second-edition.pdf`], ['citation_abstract_html_url', `${SITE}/paper/`], ['citation_fulltext_html_url', `${SITE}/paper/`], ['citation_technical_report_institution', 'Independent Research'],
   ['citation_keywords', PAPER.keywords.join('; ')], ['DC.title', PAPER.fullTitle], ['DC.creator', 'Karahan, Cahit'], ['DC.date', PAPER.date], ['DC.language', 'en'],
   ...refs.map((r) => ['citation_reference', r]),
 ].map(([n, c]) => `<meta name="${n}" content="${c.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}">`).join('\n');
@@ -71,6 +71,7 @@ write('paper/index.html', layout({
     ${toc}
     <div class="tools">
       <a href="${a('/experiments/')}">Run the experiments →</a>
+      <a href="${a('/paper/uti-second-edition.pdf')}">PDF</a>
       <a href="${REPO}/blob/main/PAPER.md">Markdown source</a>
       <a href="${a('/cite.bib')}">BibTeX</a>
       <a href="${REPO}">Code and data</a>
@@ -151,7 +152,7 @@ write('404.html', layout({
 
 // ---------------- small files
 write('cite.bib', BIBTEX + '\n');
-const urls = ['/', '/tr/', '/paper/', '/experiments/', ...EXPERIMENTS.map((e) => `/experiments/${e.slug}/`), '/whitepaper-2025/'];
+const urls = ['/', '/tr/', '/paper/', '/paper/uti-second-edition.pdf', '/experiments/', ...EXPERIMENTS.map((e) => `/experiments/${e.slug}/`), '/whitepaper-2025/'];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${PAPER.modified}</lastmod>${u === '/' || u === '/tr/' ? `<xhtml:link rel="alternate" hreflang="en" href="${SITE}/"/><xhtml:link rel="alternate" hreflang="tr" href="${SITE}/tr/"/>` : ''}<priority>${u === '/' || u === '/paper/' ? '1.0' : u === '/whitepaper-2025/' ? '0.4' : '0.8'}</priority></url>`).join('\n')}

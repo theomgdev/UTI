@@ -66,6 +66,7 @@ if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',f
   <p class="tldr">A network of 200 units lives in a stream of ten inputs and learns at every single step for 4,000 steps. Without a weight budget, nothing works: the recurrent weights grow until the network stops hearing the world. With a budget, binary units recall their inputs with overlap 0.97 and graded units reach about 0.3. Binary clipping bounds the activities, but the explosion happens in the weights.</p>
 </div>
 <div class="wrap">
+<noscript><p class="banner">The live labs on this page need JavaScript. The paper’s figure, numbers and code below work without it.</p></noscript>
 
 <section class="lab" aria-labelledby="e5a">
   <header><h3 id="e5a">Pick a unit, a rule and a budget</h3></header>

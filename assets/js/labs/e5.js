@@ -32,3 +32,5 @@ runner($('#e5-runall'), { status: $('#e5-all-status'), bar: $('#e5-all-bar') }, 
   const live = await job('e5', 'runAll', { seeds: 1 }, prog);
   chartAll.update({ groups: groups(paper, live), title: 'Your run (bars, 1 seed) against the paper (black ticks)', refName: 'paper' });
 });
+
+$('#e5-run').click();

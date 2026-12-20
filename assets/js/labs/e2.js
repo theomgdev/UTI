@@ -49,7 +49,7 @@ function draw() {
   const m = overlap(x, target);
   set('e2-step', t); set('e2-m', m.toFixed(2));
   set('e2-msg', settled ? (m > 0.95 ? `Settled on the memory after ${t} step${t === 1 ? '' : 's'}.` : `Settled after ${t} steps, but on something else (overlap ${m.toFixed(2)}).`) : t >= 60 ? 'Still moving after 60 steps. It never made up its mind.' : t === 0 ? 'A corrupted cue. Press Think, or paint on the grid to corrupt it more.' : 'Thinking…');
-  chartB.update({ series: [{ name: 'overlap with the memory', color: 'var(--s1)', marker: 'circle', points: path.map((v, i) => [i, v]) }] });
+  chartB.update({ x: { min: 0, max: Math.max(8, path.length - 1), label: 'step' }, series: [{ name: 'overlap with the memory', color: 'var(--s1)', marker: 'circle', points: path.map((v, i) => [i, v]) }] });
 }
 function stepOnce() {
   if (settled || t >= 60) { stop(); return; }

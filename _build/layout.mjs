@@ -75,7 +75,7 @@ ${(p.jsonld || []).map((j) => `<script type="application/ld+json">${JSON.stringi
 <a class="skip" href="#main">${t.skip}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="${lang === 'tr' ? a('/tr/') : a('/')}">${LOGO}<span>UTI</span><span class="sub">/ second edition</span></a>
+    <a class="brand" href="${lang === 'tr' ? a('/tr/') : a('/')}">${LOGO}<span>UTI</span><span class="sub">/ ${lang === 'tr' ? 'ikinci baskı' : 'second edition'}</span></a>
     <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="nav" aria-label="${t.menu}">${MENU}</button>
     <nav class="nav" id="nav" aria-label="Main">
       ${nav.map(([h, l, k]) => `<a href="${h}"${p.section === k ? ' aria-current="page"' : ''}${k === 'lang' ? ` hreflang="${t.otherLang}" lang="${t.otherLang}"` : ''}${k === 'gh' ? ' rel="noopener"' : ''}>${l}</a>`).join('\n      ')}

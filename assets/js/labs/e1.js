@@ -21,7 +21,7 @@ function runA() {
   set('e1-kern-label', `2025 rule, ε = ${eps}`);
   const { A, D } = driftOfKernel(1, eps);
   set('e1-A', fmt(A, 2)); set('e1-D', fmt(D, 2)); set('e1-DP', fmt(D * p, 1));
-  set('e1-ratio', eps >= 2 ? 'At ε = 2 the drift is exactly zero and the two rules are the same rule.' : `Every weight gets +${fmt(D * p, 1)} from the drift after this loop is stored, whatever the units did.`);
+  set('e1-ratio', eps >= 2 ? 'At ε = 2 the drift is exactly zero and the two rules are the same rule.' : k.recall < 0.5 && k.consensus > 0.9 ? 'Here the drift has won: the 2025 network fell into consensus.' : k.recall > 0.9 ? 'This loop still fits under the drift. Push P up and watch the right-hand picture turn into stripes.' : 'The loop is breaking up.');
   chartA.update({ series: [
     { name: 'centred Hebb: overlap', color: 'var(--s1)', points: h.overlaps.map((v, i) => [i, v]) },
     { name: `2025 rule: overlap`, color: 'var(--s2)', points: k.overlaps.map((v, i) => [i, v]) },

@@ -111,7 +111,8 @@ export function homeBody(exps) {
       <div class="btn-row">
         <a class="btn" href="${a('/paper/')}">Read the paper</a>
         <a class="btn ghost" href="${a('/experiments/')}">Run the experiments</a>
-        <a class="btn ghost" href="${REPO}">Code on GitHub</a>
+        <a class="btn ghost" href="${a('/paper/uti-second-edition.pdf')}">PDF</a>
+        <a class="btn ghost" href="${REPO}">Code</a>
       </div>
       <div class="hero-facts">
         <div><b>11</b><span>claims tested</span></div>
@@ -220,6 +221,7 @@ export function trBody() {
       <div class="btn-row">
         <a class="btn" href="${a('/paper/')}" hreflang="en">Makaleyi oku (İngilizce)</a>
         <a class="btn ghost" href="${a('/experiments/')}" hreflang="en">Deneyleri çalıştır</a>
+        <a class="btn ghost" href="${a('/paper/uti-second-edition.pdf')}" hreflang="en">PDF</a>
         <a class="btn ghost" href="${REPO}/blob/main/README_TR.md">GitHub</a>
       </div>
       <div class="hero-facts">

@@ -60,12 +60,13 @@ if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',f
   <p class="kicker">Experiment E4 · paper §4.5</p>
   <h1>Dreams need a waking half</h1>
   <div class="claim">
-    <blockquote><p style="margin:0">“Network experiences “correct” responses as if self-generated ... Internal connections form between input patterns and desired outputs.”</p><cite>UTI 2025, §3.1</cite></blockquote>
+    <blockquote><p style="margin:0">“Network experiences ‘correct’ responses as if self-generated ... Internal connections form between input patterns and desired outputs.”</p><cite>UTI 2025, §3.1</cite></blockquote>
     <div class="verdict"><span class="stamp half">Half an algorithm</span><span class="key">correlated data: 85% dream only, 100% dream minus wake</span></div>
   </div>
   <p class="tldr">Dream-state training clamps an input and the desired output and lets Hebb do the rest. Let the network answer on its own first, learn only from the difference, and you get contrastive Hebbian learning, which for one step is the perceptron rule. On correlated data the dream alone learns the average and none of the items.</p>
 </div>
 <div class="wrap">
+<noscript><p class="banner">The live labs on this page need JavaScript. The paper’s figure, numbers and code below work without it.</p></noscript>
 
 <section class="lab" aria-labelledby="e4a">
   <header><h3 id="e4a">Train both, compare the outputs</h3><span class="unit-legend"><span><i class="on"></i>unit on (+1)</span><span><i class="off"></i>off (−1)</span></span></header>
