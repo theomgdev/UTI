@@ -51,7 +51,7 @@ export function layout(p) {
   ];
   const image = p.image || `${SITE}/og/${p.og || 'default'}.png`;
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -61,8 +61,7 @@ export function layout(p) {
 ${p.alternates ? p.alternates.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${h}">`).join('\n') : ''}
 <meta name="author" content="${AUTHOR.name}">
 <meta name="robots" content="${p.robots || 'index, follow, max-image-preview:large'}">
-<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f7f2">
 <meta property="og:type" content="${p.ogType || 'website'}">
 <meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
 <meta property="og:title" content="${esc(p.ogTitle || p.title)}">
@@ -85,7 +84,7 @@ ${p.extraMeta || ''}
 <link rel="preload" href="${a('/assets/fonts/monasans-normal-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${a('/assets/css/site.css')}?v=${VERSION}">
 ${p.katex ? `<link rel="stylesheet" href="${a('/assets/katex/katex.min.css')}">` : ''}
-<script>try{var t=localStorage.getItem('uti-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+<script>try{if(localStorage.getItem('uti-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#191916'}}catch(e){}
 if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',function(e){__err.push(e.target&&e.target!==window&&(e.target.src||e.target.href)?'load failed: '+(e.target.src||e.target.href):e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__err.push('promise: '+(e.reason&&e.reason.message||e.reason))});addEventListener('load',function(){setTimeout(function(){var d=document.createElement('pre');d.id='debug-errors';d.textContent='errors: '+(__err.length?__err.join('\\n'):'none');document.body.prepend(d)},5000)})}</script>
 ${(p.jsonld || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>

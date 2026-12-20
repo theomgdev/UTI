@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,8 +9,7 @@
 
 <meta name="author" content="Cahit Karahan">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f7f2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
 <meta property="og:title" content="Safety: a formula for how fast it goes wrong (UTI E7)">
@@ -31,9 +30,9 @@
 <link rel="apple-touch-icon" href="/UTI/apple-touch-icon.png">
 <link rel="preload" href="/UTI/assets/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/UTI/assets/fonts/monasans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/UTI/assets/css/site.css?v=edf5bf05de">
+<link rel="stylesheet" href="/UTI/assets/css/site.css?v=2caa143baa">
 
-<script>try{var t=localStorage.getItem('uti-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+<script>try{if(localStorage.getItem('uti-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#191916'}}catch(e){}
 if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',function(e){__err.push(e.target&&e.target!==window&&(e.target.src||e.target.href)?'load failed: '+(e.target.src||e.target.href):e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__err.push('promise: '+(e.reason&&e.reason.message||e.reason))});addEventListener('load',function(){setTimeout(function(){var d=document.createElement('pre');d.id='debug-errors';d.textContent='errors: '+(__err.length?__err.join('\n'):'none');document.body.prepend(d)},5000)})}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://theomgdev.github.io/UTI/experiments/safety-capture-formula/","name":"E7: Safety: a formula for how fast it goes wrong","description":"A network that learns while serving can be captured by one persistent user after about 2.9 (S/η)√(K/N) exposures. Freezing only buys time; bounded plasticity holds. Play the adversary.","isPartOf":{"@id":"https://theomgdev.github.io/UTI/#website"},"about":{"@id":"https://theomgdev.github.io/UTI/paper/#article"},"author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"inLanguage":"en"},{"@type":"Dataset","name":"UTI experiment E7 results: A formula for capture","description":"A network learns from every interaction. One user shows a single harmful pattern again and again. It becomes a stable memory after about 2.9 (S/η)√(K/N) exposures: a stronger foundation helps linearly, a lower learning rate helps linearly, a bigger network only as a square root. Freezing a safety core only buys time. Anchoring plasticity to the foundation stops it. Raw results of experiments/e7_safety.py, reported in §4.7 of the paper.","url":"https://theomgdev.github.io/UTI/experiments/safety-capture-formula/","creator":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":["Hebbian learning","recurrent neural networks","associative memory","sequence memory","continual learning","synaptic scaling"],"isBasedOn":"https://github.com/theomgdev/UTI/blob/main/experiments/e7_safety.py","citation":"https://theomgdev.github.io/UTI/paper/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/theomgdev/UTI/main/results/e7_safety.json"}],"datePublished":"2026-12-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UTI","item":"https://theomgdev.github.io/UTI/"},{"@type":"ListItem","position":2,"name":"Experiments","item":"https://theomgdev.github.io/UTI/experiments/"},{"@type":"ListItem","position":3,"name":"E7","item":"https://theomgdev.github.io/UTI/experiments/safety-capture-formula/"}]}]}</script>
 </head>
@@ -158,7 +157,7 @@ cd experiments && python e7_safety.py</code></pre><button class="copy" type="but
     </div>
   </div>
 </footer>
-<script src="/UTI/assets/js/site.js?v=edf5bf05de" defer></script>
-<script type="module" src="/UTI/assets/js/labs/e7.js?v=edf5bf05de"></script>
+<script src="/UTI/assets/js/site.js?v=2caa143baa" defer></script>
+<script type="module" src="/UTI/assets/js/labs/e7.js?v=2caa143baa"></script>
 </body>
 </html>

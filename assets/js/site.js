@@ -3,8 +3,9 @@
   const root = document.documentElement;
   const btn = document.querySelector('[data-theme-toggle]');
   if (btn) btn.addEventListener('click', () => {
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const dark = root.dataset.theme === 'dark';
     root.dataset.theme = dark ? 'light' : 'dark';
+    document.querySelector('meta[name=theme-color]').content = dark ? '#f8f7f2' : '#191916';
     try { localStorage.setItem('uti-theme', root.dataset.theme); } catch (e) {}
     window.dispatchEvent(new Event('uti:theme'));
   });

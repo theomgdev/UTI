@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,8 +9,7 @@
 
 <meta name="author" content="Cahit Karahan">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f7f2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
 <meta property="og:title" content="Growth needs rehearsal (UTI E6)">
@@ -31,9 +30,9 @@
 <link rel="apple-touch-icon" href="/UTI/apple-touch-icon.png">
 <link rel="preload" href="/UTI/assets/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/UTI/assets/fonts/monasans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/UTI/assets/css/site.css?v=edf5bf05de">
+<link rel="stylesheet" href="/UTI/assets/css/site.css?v=2caa143baa">
 
-<script>try{var t=localStorage.getItem('uti-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+<script>try{if(localStorage.getItem('uti-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#191916'}}catch(e){}
 if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',function(e){__err.push(e.target&&e.target!==window&&(e.target.src||e.target.href)?'load failed: '+(e.target.src||e.target.href):e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__err.push('promise: '+(e.reason&&e.reason.message||e.reason))});addEventListener('load',function(){setTimeout(function(){var d=document.createElement('pre');d.id='debug-errors';d.textContent='errors: '+(__err.length?__err.join('\n'):'none');document.body.prepend(d)},5000)})}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://theomgdev.github.io/UTI/experiments/growth-and-rehearsal/","name":"E6: Growth needs rehearsal","description":"Adding neurons to a Hebbian network is not zero-loss: naive growth keeps 41% of old memories. Rehearse first and it keeps 91%. Grow a network in your browser and see.","isPartOf":{"@id":"https://theomgdev.github.io/UTI/#website"},"about":{"@id":"https://theomgdev.github.io/UTI/paper/#article"},"author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"inLanguage":"en"},{"@type":"Dataset","name":"UTI experiment E6 results: Growth needs rehearsal","description":"A network of 200 units holds 20 memories and must learn 20 more. Add 200 new units and learn on all 400, and the old memories fall to 0.41, worse than not growing at all. Random initial weights make it worse. Replay the old memories first, so they get a footprint on the newcomers, and old recall is 0.91. Raw results of experiments/e6_growth.py, reported in §4.6 of the paper.","url":"https://theomgdev.github.io/UTI/experiments/growth-and-rehearsal/","creator":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":["Hebbian learning","recurrent neural networks","associative memory","sequence memory","continual learning","synaptic scaling"],"isBasedOn":"https://github.com/theomgdev/UTI/blob/main/experiments/e6_growth.py","citation":"https://theomgdev.github.io/UTI/paper/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/theomgdev/UTI/main/results/e6_growth.json"}],"datePublished":"2026-12-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UTI","item":"https://theomgdev.github.io/UTI/"},{"@type":"ListItem","position":2,"name":"Experiments","item":"https://theomgdev.github.io/UTI/experiments/"},{"@type":"ListItem","position":3,"name":"E6","item":"https://theomgdev.github.io/UTI/experiments/growth-and-rehearsal/"}]}]}</script>
 </head>
@@ -147,7 +146,7 @@ cd experiments && python e6_growth.py</code></pre><button class="copy" type="but
     </div>
   </div>
 </footer>
-<script src="/UTI/assets/js/site.js?v=edf5bf05de" defer></script>
-<script type="module" src="/UTI/assets/js/labs/e6.js?v=edf5bf05de"></script>
+<script src="/UTI/assets/js/site.js?v=2caa143baa" defer></script>
+<script type="module" src="/UTI/assets/js/labs/e6.js?v=2caa143baa"></script>
 </body>
 </html>
