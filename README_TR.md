@@ -1,6 +1,6 @@
 # UTI: Korelasyon Arayan Ağlar, Sınavda
 
-[English](README.md) · [Makale (İngilizce)](PAPER.md) · [2025 orijinal whitepaper](archive/UTI-2025-whitepaper.md) · [Tartışmalar](https://github.com/theomgdev/UTI/discussions)
+**[Web sitesi](https://theomgdev.github.io/UTI/tr/)** · [English](README.md) · [Makale (İngilizce)](PAPER.md) · [2025 orijinal whitepaper](archive/UTI-2025-whitepaper.md) · [Tartışmalar](https://github.com/theomgdev/UTI/discussions)
 
 Her nöron tek bir soru sorsa, *"bir an önce benimle kim ateşlendi?"*, ve bağlantılarını buna göre kursa ne olur? Öğretmen yok, geri yayılım yok, eğitimle kullanım arasında çizgi yok. **Birleşik Zekâ Teorisi (UTI)** buydu: beyni bir karınca yuvası gibi gören, Ağustos 2025'te tek bir deney bile içermeyen iddialı bir whitepaper olarak yayınladığım fikir.
 
@@ -42,6 +42,8 @@ pip install -r requirements.txt
 ./run_all.sh            # results/ ve figures/ klasörlerini yeniden üretir
 python -m pytest -q     # cebiri ve temel davranışı kontrol eder
 ```
+
+Python yok mu elinin altında? Her deney tarayıcıda da çalışıyor, satır satır JavaScript'e taşındı ve makalenin sayıları seninkilerin yanına çiziliyor: **[theomgdev.github.io/UTI/experiments](https://theomgdev.github.io/UTI/experiments/)**.
 
 ## Sorular, fikirler, tekrar üretimler
 
