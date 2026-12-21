@@ -1,6 +1,6 @@
 # UTI: Correlation-Seeking Networks, Put to the Test
 
-**[Website](https://theomgdev.github.io/UTI/)** · [Türkçe](README_TR.md) · [Read the paper](PAPER.md) · [Original 2025 whitepaper](archive/UTI-2025-whitepaper.md) · [Discussions](https://github.com/theomgdev/UTI/discussions)
+**[Website](https://uti.cahitkarahan.com/)** · [Türkçe](README_TR.md) · [Read the paper](PAPER.md) · [Original 2025 whitepaper](archive/UTI-2025-whitepaper.md) · [Discussions](https://github.com/theomgdev/UTI/discussions)
 
 What if every neuron only asked one question, *"who fired with me a moment ago?"*, and wired itself accordingly? No teacher, no backpropagation, no line between training and use. That is the **Unified Theory of Intelligence (UTI)**, a picture of the brain as an anthill, which I first published in August 2025 as a whitepaper full of bold claims and without a single experiment.
 
@@ -47,7 +47,7 @@ pip install -r requirements.txt
 python -m pytest -q     # checks the algebra and the basics
 ```
 
-No Python at hand? Every experiment also runs in the browser, ported line by line to JavaScript, with the paper's numbers drawn next to yours: **[theomgdev.github.io/UTI/experiments](https://theomgdev.github.io/UTI/experiments/)**.
+No Python at hand? Every experiment also runs in the browser, ported line by line to JavaScript, with the paper's numbers drawn next to yours: **[uti.cahitkarahan.com/experiments](https://uti.cahitkarahan.com/experiments/)**.
 
 ## Repository layout
 
