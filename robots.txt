@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /_build/
 
-Sitemap: https://theomgdev.github.io/UTI/sitemap.xml
+Sitemap: https://uti.cahitkarahan.com/sitemap.xml

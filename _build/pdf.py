@@ -6,11 +6,11 @@ from weasyprint import HTML, CSS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-SITE = 'https://theomgdev.github.io/UTI/'
+SITE = 'https://uti.cahitkarahan.com/'
 src = open(os.path.join(ROOT, 'paper', 'index.html'), encoding='utf8').read()
-src = re.sub(r'(<a\b[^>]*?href=")/UTI/', lambda m: m.group(1) + SITE, src)
+src = re.sub(r'(<a\b[^>]*?href=")/', lambda m: m.group(1) + SITE, src)
 src = re.sub(r'(<a\b[^>]*?href=")#', lambda m: m.group(1) + '#', src)
-src = re.sub(r'="/UTI/([^"?]*)(\?[^"]*)?"', lambda m: '="file://' + ROOT + '/' + m.group(1) + '"', src)
+src = re.sub(r'="/([^"?]*)(\?[^"]*)?"', lambda m: '="file://' + ROOT + '/' + m.group(1) + '"', src)
 src = re.sub(r'<script[\s\S]*?</script>', '', src)
 tmp = os.path.join(ROOT, 'paper', '_print.html')
 open(tmp, 'w', encoding='utf8').write(src)
@@ -32,7 +32,7 @@ article.paper ol.refs { font-size: 8.5pt !important; }
 a { color: inherit !important; text-decoration: none !important; }
 a.cite { color: #1f6fd1 !important; }
 .katex-display { overflow: visible !important; }
-.paper-meta::after { content: "  ·  theomgdev.github.io/UTI/paper" !important; }
+.paper-meta::after { content: "  ·  uti.cahitkarahan.com/paper" !important; }
 ''')
 html = HTML(filename=tmp, media_type='print')
 out = os.path.join(ROOT, 'paper', 'uti-second-edition.pdf')

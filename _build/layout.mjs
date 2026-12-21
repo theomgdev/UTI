@@ -1,7 +1,7 @@
-export const SITE = 'https://theomgdev.github.io/UTI';
-export const BASE = '/UTI';
+export const SITE = 'https://uti.cahitkarahan.com';
+export const BASE = '';
 export const REPO = 'https://github.com/theomgdev/UTI';
-export const AUTHOR = { name: 'Cahit Karahan', url: 'https://theomgdev.github.io/', github: 'https://github.com/theomgdev' };
+export const AUTHOR = { name: 'Cahit Karahan', url: 'https://cahitkarahan.com/', github: 'https://github.com/theomgdev' };
 export const PAPER = {
   title: 'Correlation-Seeking Networks, Put to the Test',
   subtitle: 'A second look at the Unified Theory of Intelligence',

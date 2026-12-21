@@ -2,7 +2,7 @@
   "name": "uti-site",
   "private": true,
   "type": "module",
-  "description": "Static site for https://theomgdev.github.io/UTI/. Build: npm install && node build.mjs <path to a checkout of main>",
+  "description": "Static site for https://uti.cahitkarahan.com/. Build: npm install && node build.mjs <path to a checkout of main>",
   "scripts": {
     "build": "node build.mjs ../../uti-main"
   },

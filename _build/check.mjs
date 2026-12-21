@@ -1,4 +1,4 @@
-// Local browser checks for the deployed /UTI/ URL layout, including Web Workers.
+// Local browser checks for the deployed / URL layout, including Web Workers.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { createServer } from 'node:http';
@@ -10,9 +10,9 @@ const types = {'.js':'text/javascript','.html':'text/html; charset=utf-8','.css'
 const root = new URL('../', import.meta.url);
 const server = createServer(async (req, res) => {
   const local = new URL(req.url, 'http://localhost').pathname;
-  const file = new URL(local.slice('/UTI/'.length) + (local.endsWith('/') ? 'index.html' : ''), root);
+  const file = new URL(local.slice('/'.length) + (local.endsWith('/') ? 'index.html' : ''), root);
   const mime = types[extname(file.pathname)];
-  if (local.startsWith('/UTI/') && file.href.startsWith(root.href) && mime) {
+  if (local.startsWith('/') && file.href.startsWith(root.href) && mime) {
     try {
       const bytes = await readFile(file);
       res.writeHead(200, {'content-type':mime}).end(bytes);
@@ -22,7 +22,7 @@ const server = createServer(async (req, res) => {
   res.writeHead(404).end();
 });
 await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
-const base = `http://127.0.0.1:${server.address().port}/UTI/`;
+const base = `http://127.0.0.1:${server.address().port}/`;
 const errors = [];
 let browser;
 try {

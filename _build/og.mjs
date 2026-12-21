@@ -39,7 +39,7 @@ try {
       <div class="brand">${LOGO}${AUTHOR.name}</div>
       <div><p class="kicker">${kicker}</p><h1>${title.replace('?', '<span>?</span>')}</h1></div>
       ${note ? `<div class="key">${note}</div>` : diagram(tr)}
-      <small>theomgdev.github.io/UTI</small></html>`);
+      <small>uti.cahitkarahan.com</small></html>`);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({path:target(`og/${key}.png`)});
   }

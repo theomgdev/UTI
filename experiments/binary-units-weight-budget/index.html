@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E5: Binary units help, but only with a budget · UTI experiments</title>
 <meta name="description" content="A network that learns at every step from a stream of inputs: binary units with a weight budget remember, graded units blur, and without a budget every network goes deaf. Run it.">
-<link rel="canonical" href="https://theomgdev.github.io/UTI/experiments/binary-units-weight-budget/">
+<link rel="canonical" href="https://uti.cahitkarahan.com/experiments/binary-units-weight-budget/">
 
 <meta name="author" content="Cahit Karahan">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -14,8 +14,8 @@
 <meta property="og:site_name" content="UTI: Correlation-Seeking Networks">
 <meta property="og:title" content="Binary units help, but only with a budget (UTI E5)">
 <meta property="og:description" content="A network that learns at every step from a stream of inputs: binary units with a weight budget remember, graded units blur, and without a budget every network goes deaf. Run it.">
-<meta property="og:url" content="https://theomgdev.github.io/UTI/experiments/binary-units-weight-budget/">
-<meta property="og:image" content="https://theomgdev.github.io/UTI/og/e5.png">
+<meta property="og:url" content="https://uti.cahitkarahan.com/experiments/binary-units-weight-budget/">
+<meta property="og:image" content="https://uti.cahitkarahan.com/og/e5.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Binary units help, but only with a budget (UTI E5)">
@@ -23,31 +23,31 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Binary units help, but only with a budget (UTI E5)">
 <meta name="twitter:description" content="A network that learns at every step from a stream of inputs: binary units with a weight budget remember, graded units blur, and without a budget every network goes deaf. Run it.">
-<meta name="twitter:image" content="https://theomgdev.github.io/UTI/og/e5.png">
+<meta name="twitter:image" content="https://uti.cahitkarahan.com/og/e5.png">
 
-<link rel="icon" href="/UTI/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/UTI/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/UTI/apple-touch-icon.png">
-<link rel="preload" href="/UTI/assets/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/UTI/assets/fonts/monasans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/UTI/assets/css/site.css?v=2caa143baa">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/monasans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=2caa143baa">
 
 <script>try{if(localStorage.getItem('uti-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#191916'}}catch(e){}
 if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',function(e){__err.push(e.target&&e.target!==window&&(e.target.src||e.target.href)?'load failed: '+(e.target.src||e.target.href):e.message+' @ '+(e.filename||'')+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__err.push('promise: '+(e.reason&&e.reason.message||e.reason))});addEventListener('load',function(){setTimeout(function(){var d=document.createElement('pre');d.id='debug-errors';d.textContent='errors: '+(__err.length?__err.join('\n'):'none');document.body.prepend(d)},5000)})}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://theomgdev.github.io/UTI/experiments/binary-units-weight-budget/","name":"E5: Binary units help, but only with a budget","description":"A network that learns at every step from a stream of inputs: binary units with a weight budget remember, graded units blur, and without a budget every network goes deaf. Run it.","isPartOf":{"@id":"https://theomgdev.github.io/UTI/#website"},"about":{"@id":"https://theomgdev.github.io/UTI/paper/#article"},"author":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"inLanguage":"en"},{"@type":"Dataset","name":"UTI experiment E5 results: Binary units need a budget","description":"A network of 200 units lives in a stream of ten inputs and learns at every single step for 4,000 steps. Without a weight budget, nothing works: the recurrent weights grow until the network stops hearing the world. With a budget, binary units recall their inputs with overlap 0.97 and graded units reach about 0.3. Binary clipping bounds the activities, but the explosion happens in the weights. Raw results of experiments/e5_binary_stability.py, reported in §4.3 of the paper.","url":"https://theomgdev.github.io/UTI/experiments/binary-units-weight-budget/","creator":{"@type":"Person","name":"Cahit Karahan","url":"https://theomgdev.github.io/","sameAs":["https://github.com/theomgdev"]},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":["Hebbian learning","recurrent neural networks","associative memory","sequence memory","continual learning","synaptic scaling"],"isBasedOn":"https://github.com/theomgdev/UTI/blob/main/experiments/e5_binary_stability.py","citation":"https://theomgdev.github.io/UTI/paper/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/theomgdev/UTI/main/results/e5_binary_stability.json"}],"datePublished":"2026-12-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UTI","item":"https://theomgdev.github.io/UTI/"},{"@type":"ListItem","position":2,"name":"Experiments","item":"https://theomgdev.github.io/UTI/experiments/"},{"@type":"ListItem","position":3,"name":"E5","item":"https://theomgdev.github.io/UTI/experiments/binary-units-weight-budget/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://uti.cahitkarahan.com/experiments/binary-units-weight-budget/","name":"E5: Binary units help, but only with a budget","description":"A network that learns at every step from a stream of inputs: binary units with a weight budget remember, graded units blur, and without a budget every network goes deaf. Run it.","isPartOf":{"@id":"https://uti.cahitkarahan.com/#website"},"about":{"@id":"https://uti.cahitkarahan.com/paper/#article"},"author":{"@type":"Person","name":"Cahit Karahan","url":"https://cahitkarahan.com/","sameAs":["https://github.com/theomgdev"]},"inLanguage":"en"},{"@type":"Dataset","name":"UTI experiment E5 results: Binary units need a budget","description":"A network of 200 units lives in a stream of ten inputs and learns at every single step for 4,000 steps. Without a weight budget, nothing works: the recurrent weights grow until the network stops hearing the world. With a budget, binary units recall their inputs with overlap 0.97 and graded units reach about 0.3. Binary clipping bounds the activities, but the explosion happens in the weights. Raw results of experiments/e5_binary_stability.py, reported in §4.3 of the paper.","url":"https://uti.cahitkarahan.com/experiments/binary-units-weight-budget/","creator":{"@type":"Person","name":"Cahit Karahan","url":"https://cahitkarahan.com/","sameAs":["https://github.com/theomgdev"]},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":["Hebbian learning","recurrent neural networks","associative memory","sequence memory","continual learning","synaptic scaling"],"isBasedOn":"https://github.com/theomgdev/UTI/blob/main/experiments/e5_binary_stability.py","citation":"https://uti.cahitkarahan.com/paper/","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/theomgdev/UTI/main/results/e5_binary_stability.json"}],"datePublished":"2026-12-20"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UTI","item":"https://uti.cahitkarahan.com/"},{"@type":"ListItem","position":2,"name":"Experiments","item":"https://uti.cahitkarahan.com/experiments/"},{"@type":"ListItem","position":3,"name":"E5","item":"https://uti.cahitkarahan.com/experiments/binary-units-weight-budget/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="https://theomgdev.github.io/"><svg viewBox="0 0 76 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg><span>Cahit Karahan</span></a>
-    <a class="project" href="/UTI/">UTI</a>
-    <a class="lang" href="/UTI/tr/" hreflang="tr" lang="tr">Türkçe</a>
+    <a class="brand" href="https://cahitkarahan.com/"><svg viewBox="0 0 76 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg><span>Cahit Karahan</span></a>
+    <a class="project" href="/">UTI</a>
+    <a class="lang" href="/tr/" hreflang="tr" lang="tr">Türkçe</a>
     <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5"/></svg></button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="/UTI/paper/">Paper</a>
-      <a href="/UTI/experiments/" aria-current="page">Experiments</a>
-      <a href="/UTI/#cite">Cite</a>
+      <a href="/paper/">Paper</a>
+      <a href="/experiments/" aria-current="page">Experiments</a>
+      <a href="/#cite">Cite</a>
       <a href="https://github.com/theomgdev/UTI" rel="noopener">GitHub</a>
       <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 0.8v2M8 13.2v2M0.8 8h2M13.2 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M2.9 13.1l1.4-1.4M11.7 4.3l1.4-1.4" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8a3.2 3.2 0 0 1 0 6.4z" fill="currentColor"/></svg></button>
     </nav>
@@ -56,7 +56,7 @@ if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',f
 <main id="main">
 
 <div class="wrap lab-hero">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/UTI/">UTI</a> / <a href="/UTI/experiments/">Experiments</a> / E5</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">UTI</a> / <a href="/experiments/">Experiments</a> / E5</nav>
   <p class="kicker">Experiment E5 · paper §4.3</p>
   <h1>Binary units help, but only with a budget</h1>
   <div class="claim">
@@ -64,7 +64,7 @@ if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',f
     <div class="verdict"><span class="stamp half">Half right</span><span class="key">recall 0.97 binary + budget, 0.29 graded + budget, ≤ 0.25 without a budget</span></div>
   </div>
   <p class="tldr">A network of 200 units lives in a stream of ten inputs and learns at every single step for 4,000 steps. Without a weight budget, nothing works: the recurrent weights grow until the network stops hearing the world. With a budget, binary units recall their inputs with overlap 0.97 and graded units reach about 0.3. Binary clipping bounds the activities, but the explosion happens in the weights.</p>
-  <div class="trial-links"><a href="#lab">Try E5 ↓</a><a href="#figure">Figure and Python ↓</a><a href="/UTI/paper/#4-3-binary-units-help-but-only-with-a-budget-e5">Paper §4.3 →</a></div>
+  <div class="trial-links"><a href="#lab">Try E5 ↓</a><a href="#figure">Figure and Python ↓</a><a href="/paper/#4-3-binary-units-help-but-only-with-a-budget-e5">Paper §4.3 →</a></div>
 </div>
 <div class="wrap" id="lab">
 <noscript><p class="banner">The live labs on this page need JavaScript. The paper’s figure, numbers and code below work without it.</p></noscript>
@@ -97,19 +97,19 @@ if(/[?&]debug/.test(location.search)){window.__err=[];addEventListener('error',f
 </section>
 <section id="figure" aria-labelledby="paperfig">
   <div class="two">
-    <figure class="paper-fig"><a href="/UTI/assets/img/figures/e5_binary_stability.png"><img src="/UTI/assets/img/figures/e5_binary_stability.png" alt="Figure 3 of the paper. Left: without a budget, weights grow without end for binary and graded units alike (the kernel rule grows about 130 times faster). Right: blue, does the state still follow the input during learning; green, does the network recall the inputs once the input is switched off." loading="lazy" width="1300" height="480"></a><figcaption>Figure 3 of the paper. Left: without a budget, weights grow without end for binary and graded units alike (the kernel rule grows about 130 times faster). Right: blue, does the state still follow the input during learning; green, does the network recall the inputs once the input is switched off.</figcaption></figure>
+    <figure class="paper-fig"><a href="/assets/img/figures/e5_binary_stability.png"><img src="/assets/img/figures/e5_binary_stability.png" alt="Figure 3 of the paper. Left: without a budget, weights grow without end for binary and graded units alike (the kernel rule grows about 130 times faster). Right: blue, does the state still follow the input during learning; green, does the network recall the inputs once the input is switched off." loading="lazy" width="1300" height="480"></a><figcaption>Figure 3 of the paper. Left: without a budget, weights grow without end for binary and graded units alike (the kernel rule grows about 130 times faster). Right: blue, does the state still follow the input during learning; green, does the network recall the inputs once the input is switched off.</figcaption></figure>
     <div>
       <h2 id="paperfig" style="font-size:1.3rem;margin-bottom:.8rem">Reproduce it in Python</h2>
       <p>The numbers on this page come from <a href="https://github.com/theomgdev/UTI/blob/main/experiments/e5_binary_stability.py"><code>experiments/e5_binary_stability.py</code></a>. It fixes its seeds, so a rerun gives the same numbers on the same NumPy version.</p>
       <div class="copy-wrap"><pre id="cmd-E5"><code>git clone https://github.com/theomgdev/UTI.git
 cd UTI && pip install -r requirements.txt
 cd experiments && python e5_binary_stability.py</code></pre><button class="copy" type="button" data-copy="#cmd-E5">Copy</button></div>
-      <p class="btn-row"><a class="btn ghost small" href="/UTI/paper/#4-3-binary-units-help-but-only-with-a-budget-e5">Read §4.3 in the paper</a><a class="btn ghost small" href="https://github.com/theomgdev/UTI/blob/main/results/e5_binary_stability.json">Raw results (JSON)</a></p>
+      <p class="btn-row"><a class="btn ghost small" href="/paper/#4-3-binary-units-help-but-only-with-a-budget-e5">Read §4.3 in the paper</a><a class="btn ghost small" href="https://github.com/theomgdev/UTI/blob/main/results/e5_binary_stability.json">Raw results (JSON)</a></p>
     </div>
   </div>
   <nav class="pager" aria-label="More experiments">
-    <a href="/UTI/experiments/loops-working-memory/" rel="prev"><span>← previous</span>E2 · Loops are working memory</a>
-    <a href="/UTI/experiments/seven-seventy-rule/" rel="next" style="text-align:right"><span>next →</span>E3 · The 7-70 rule is a dial</a>
+    <a href="/experiments/loops-working-memory/" rel="prev"><span>← previous</span>E2 · Loops are working memory</a>
+    <a href="/experiments/seven-seventy-rule/" rel="next" style="text-align:right"><span>next →</span>E3 · The 7-70 rule is a dial</a>
   </nav>
 </section>
 </div>
@@ -117,17 +117,17 @@ cd experiments && python e5_binary_stability.py</code></pre><button class="copy"
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a href="https://theomgdev.github.io/" class="brand"><svg viewBox="0 0 76 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg>Cahit Karahan</a>
+      <a href="https://cahitkarahan.com/" class="brand"><svg viewBox="0 0 76 42" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg>Cahit Karahan</a>
       <p>Correlation-Seeking Networks, Put to the Test. The Unified Theory of Intelligence (UTI), second edition.</p>
       <p>December 2026 · v2.0.0 · Code and text under the MIT license.</p>
     </div>
     <div>
       <h2>Read</h2>
       <ul>
-        <li><a href="/UTI/paper/">The paper</a></li>
-        <li><a href="/UTI/experiments/">Experiments</a></li>
-        <li><a href="/UTI/whitepaper-2025/">The 2025 whitepaper</a></li>
-        <li><a href="/UTI/tr/">Türkçe</a></li>
+        <li><a href="/paper/">The paper</a></li>
+        <li><a href="/experiments/">Experiments</a></li>
+        <li><a href="/whitepaper-2025/">The 2025 whitepaper</a></li>
+        <li><a href="/tr/">Türkçe</a></li>
       </ul>
     </div>
     <div>
@@ -136,20 +136,20 @@ cd experiments && python e5_binary_stability.py</code></pre><button class="copy"
         <li><a href="https://github.com/theomgdev/UTI">GitHub repository</a></li>
         <li><a href="https://github.com/theomgdev/UTI/discussions">Discussions</a></li>
         <li><a href="https://github.com/theomgdev/UTI/issues">Issues</a></li>
-        <li><a href="/UTI/cite.bib">BibTeX</a></li>
+        <li><a href="/cite.bib">BibTeX</a></li>
       </ul>
     </div>
     <div>
       <h2>My research</h2>
       <ul>
-        <li><a href="https://theomgdev.github.io/EMNS/">EMNS</a></li>
-        <li><a href="https://theomgdev.github.io/who-put-this-here/">Who Put This Here?</a></li>
-        <li><a href="https://theomgdev.github.io/research/">All research ↗</a></li>
+        <li><a href="https://cahitkarahan.com/EMNS/">EMNS</a></li>
+        <li><a href="https://cahitkarahan.com/who-put-this-here/">Who Put This Here?</a></li>
+        <li><a href="https://cahitkarahan.com/research/">All research ↗</a></li>
       </ul>
     </div>
   </div>
 </footer>
-<script src="/UTI/assets/js/site.js?v=2caa143baa" defer></script>
-<script type="module" src="/UTI/assets/js/labs/e5.js?v=2caa143baa"></script>
+<script src="/assets/js/site.js?v=2caa143baa" defer></script>
+<script type="module" src="/assets/js/labs/e5.js?v=2caa143baa"></script>
 </body>
 </html>

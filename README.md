@@ -1,6 +1,6 @@
 # UTI website (branch `web`)
 
-This branch is the GitHub Pages site for [UTI](https://github.com/theomgdev/UTI): **https://theomgdev.github.io/UTI/**
+This branch is the GitHub Pages site for [UTI](https://github.com/theomgdev/UTI): **https://uti.cahitkarahan.com/**
 
 The paper, code and results live on `main`. This branch only holds the static site built from them.
 
